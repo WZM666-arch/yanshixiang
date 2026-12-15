@@ -1,0 +1,75 @@
+{
+  "dish_count": 56,
+  "unique_dish_ids": true,
+  "complete_id_range": true,
+  "cafeteria_entry_count": 10,
+  "cafeteria_counts": {
+    "家园食堂": 8,
+    "学一食堂": 2,
+    "学五食堂": 12,
+    "农园食堂": 10,
+    "艺园食堂": 13,
+    "佟园食堂": 1,
+    "燕南食堂": 6,
+    "畅春园食堂": 4,
+    "勺园食堂": 0,
+    "松林餐厅": 0
+  },
+  "webp_file_count": 112,
+  "bad_images": [],
+  "mapping_row_count": 504,
+  "mapping_block_count": 9,
+  "mapping_checks": {
+    "A01-4|P01": {
+      "count": 56,
+      "complete": true
+    },
+    "A02-3|P02": {
+      "count": 56,
+      "complete": true
+    },
+    "A03-3|P03": {
+      "count": 56,
+      "complete": true
+    },
+    "A04-4|P04": {
+      "count": 56,
+      "complete": true
+    },
+    "A05-2|P05": {
+      "count": 56,
+      "complete": true
+    },
+    "A05-3|P05": {
+      "count": 56,
+      "complete": true
+    },
+    "A05-4|P05": {
+      "count": 56,
+      "complete": true
+    },
+    "A07-3|P07": {
+      "count": 56,
+      "complete": true
+    },
+    "A08-3|P08": {
+      "count": 56,
+      "complete": true
+    }
+  },
+  "mapping_complete": true,
+  "source_file_count": 81,
+  "source_read_failures": [],
+  "brand_logo": {
+    "path": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\assets\\brand\\logo-mascot.png",
+    "width": 165,
+    "height": 166,
+    "valid": true
+  },
+  "sample_post_count": 8,
+  "sample_meal_post_count": 2,
+  "fx_plugin_exists": true,
+  "service_worker_caches_plugin": true,
+  "cafeteria_emoji_complete": true,
+  "passed": true
+}

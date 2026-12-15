@@ -1,0 +1,63 @@
+{
+  "startedAt": "2026-12-15T11:30:16.192Z",
+  "checks": [
+    {
+      "name": "Service Worker 已升级为 v9 并缓存新版外壳",
+      "pass": true,
+      "names": [
+        "yanshixiang-shell-v9-20261215"
+      ],
+      "latest": "yanshixiang-shell-v9-20261215",
+      "entries": 121
+    },
+    {
+      "name": "断网刷新仍能打开首页与 10 个食堂入口",
+      "pass": true,
+      "heading": "今天去哪吃",
+      "cafeteriaCards": 10,
+      "recommendations": 4,
+      "images": 12
+    },
+    {
+      "name": "断网时食堂菜单和图片仍可浏览",
+      "pass": true,
+      "dishCards": 8,
+      "brokenImages": 0
+    },
+    {
+      "name": "断网时认证页保留浏览并给出可恢复错误提示",
+      "pass": true,
+      "message": "服务暂时无法连接，请检查网络后重试"
+    },
+    {
+      "name": "不启动服务端直接打开 index.html 仍可浏览",
+      "pass": true,
+      "title": "燕食乡｜今天去哪吃",
+      "heading": "今天去哪吃",
+      "cafeteriaCards": 10,
+      "errors": []
+    },
+    {
+      "name": "本地文件模式可展示认证说明并明确需要服务端发送验证码",
+      "pass": true
+    }
+  ],
+  "unexpectedErrors": [],
+  "expectedOfflineRequests": [
+    {
+      "url": "http://127.0.0.1:4173/api/auth/session",
+      "error": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/auth/send-code",
+      "error": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "finishedAt": "2026-12-15T11:30:23.440Z",
+  "summary": {
+    "checks": 6,
+    "failedChecks": 0,
+    "unexpectedErrors": 0,
+    "expectedOfflineRequests": 2
+  }
+}

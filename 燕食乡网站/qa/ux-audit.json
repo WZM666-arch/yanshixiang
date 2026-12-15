@@ -1,0 +1,627 @@
+{
+  "generatedAt": "2026-12-15T11:31:32.635Z",
+  "desktop": "1440x1000",
+  "mobile": "390x844",
+  "checks": [
+    {
+      "viewport": "1440",
+      "route": "home",
+      "title": "燕食乡｜今天去哪吃",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "今天去哪吃"
+        },
+        {
+          "level": 2,
+          "text": "今天想去哪栋食堂？"
+        },
+        {
+          "level": 3,
+          "text": "家园食堂"
+        },
+        {
+          "level": 3,
+          "text": "学一食堂"
+        },
+        {
+          "level": 3,
+          "text": "学五食堂"
+        },
+        {
+          "level": 3,
+          "text": "农园食堂"
+        },
+        {
+          "level": 3,
+          "text": "艺园食堂"
+        },
+        {
+          "level": 3,
+          "text": "佟园食堂"
+        },
+        {
+          "level": 3,
+          "text": "燕南食堂"
+        },
+        {
+          "level": 3,
+          "text": "畅春园食堂"
+        },
+        {
+          "level": 3,
+          "text": "勺园食堂"
+        },
+        {
+          "level": 3,
+          "text": "松林餐厅"
+        },
+        {
+          "level": 2,
+          "text": "燕鸟今日饭签"
+        },
+        {
+          "level": 3,
+          "text": "水煮牛柳盖饭"
+        },
+        {
+          "level": 2,
+          "text": "食堂里正在发生"
+        },
+        {
+          "level": 3,
+          "text": "一碗热汤，照见燕园冬日"
+        },
+        {
+          "level": 3,
+          "text": "一起把菜单补完整"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 148,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-1440-home.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "community",
+      "title": "社区｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "社区"
+        },
+        {
+          "level": 2,
+          "text": "燕园访客"
+        },
+        {
+          "level": 2,
+          "text": "逛动态"
+        },
+        {
+          "level": 2,
+          "text": "按评价标签筛选"
+        },
+        {
+          "level": 2,
+          "text": "此刻谁在找饭搭子"
+        },
+        {
+          "level": 2,
+          "text": "大家最近在聊"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 303,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-1440-community.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "cafeteria",
+      "title": "家园食堂｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "家园食堂"
+        },
+        {
+          "level": 2,
+          "text": "菜品列表"
+        },
+        {
+          "level": 3,
+          "text": "半只鸡米线"
+        },
+        {
+          "level": 3,
+          "text": "脆皮五花肉拌饭"
+        },
+        {
+          "level": 3,
+          "text": "烤五花肉拌饭"
+        },
+        {
+          "level": 3,
+          "text": "红烧牛排饭"
+        },
+        {
+          "level": 3,
+          "text": "肉蛋堡"
+        },
+        {
+          "level": 3,
+          "text": "滑蛋叉烧饭"
+        },
+        {
+          "level": 3,
+          "text": "杂菌拌饭"
+        },
+        {
+          "level": 3,
+          "text": "广式云吞面"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 83,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-1440-cafeteria.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "auth",
+      "title": "校园邮箱认证｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "一封来自燕园的食味通行信"
+        },
+        {
+          "level": 2,
+          "text": "先报上你的 10 位学号"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 46,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 13,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-1440-auth.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "contribute",
+      "title": "菜单共建｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "你多补一道菜，下一位同学就少猜一次。"
+        },
+        {
+          "level": 2,
+          "text": "补全菜单"
+        },
+        {
+          "level": 2,
+          "text": "纠错更新"
+        },
+        {
+          "level": 2,
+          "text": "把空白食堂补成第一张菜单"
+        },
+        {
+          "level": 3,
+          "text": "勺园食堂"
+        },
+        {
+          "level": 3,
+          "text": "松林餐厅"
+        },
+        {
+          "level": 2,
+          "text": "最近提交"
+        },
+        {
+          "level": 3,
+          "text": "登录后保留你的每一次贡献"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 66,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-1440-contribute.png"
+    },
+    {
+      "viewport": "390",
+      "route": "home",
+      "title": "燕食乡｜今天去哪吃",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "今天去哪吃"
+        },
+        {
+          "level": 2,
+          "text": "今天想去哪栋食堂？"
+        },
+        {
+          "level": 3,
+          "text": "家园食堂"
+        },
+        {
+          "level": 3,
+          "text": "学一食堂"
+        },
+        {
+          "level": 3,
+          "text": "学五食堂"
+        },
+        {
+          "level": 3,
+          "text": "农园食堂"
+        },
+        {
+          "level": 3,
+          "text": "艺园食堂"
+        },
+        {
+          "level": 3,
+          "text": "佟园食堂"
+        },
+        {
+          "level": 3,
+          "text": "燕南食堂"
+        },
+        {
+          "level": 3,
+          "text": "畅春园食堂"
+        },
+        {
+          "level": 3,
+          "text": "勺园食堂"
+        },
+        {
+          "level": 3,
+          "text": "松林餐厅"
+        },
+        {
+          "level": 2,
+          "text": "燕鸟今日饭签"
+        },
+        {
+          "level": 3,
+          "text": "水煮牛柳盖饭"
+        },
+        {
+          "level": 2,
+          "text": "食堂里正在发生"
+        },
+        {
+          "level": 3,
+          "text": "一碗热汤，照见燕园冬日"
+        },
+        {
+          "level": 3,
+          "text": "一起把菜单补完整"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 145,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-390-home.png"
+    },
+    {
+      "viewport": "390",
+      "route": "community",
+      "title": "社区｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "社区"
+        },
+        {
+          "level": 2,
+          "text": "燕园访客"
+        },
+        {
+          "level": 2,
+          "text": "逛动态"
+        },
+        {
+          "level": 2,
+          "text": "按评价标签筛选"
+        },
+        {
+          "level": 2,
+          "text": "此刻谁在找饭搭子"
+        },
+        {
+          "level": 2,
+          "text": "大家最近在聊"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 298,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-390-community.png"
+    },
+    {
+      "viewport": "390",
+      "route": "cafeteria",
+      "title": "家园食堂｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "家园食堂"
+        },
+        {
+          "level": 2,
+          "text": "菜品列表"
+        },
+        {
+          "level": 3,
+          "text": "半只鸡米线"
+        },
+        {
+          "level": 3,
+          "text": "脆皮五花肉拌饭"
+        },
+        {
+          "level": 3,
+          "text": "烤五花肉拌饭"
+        },
+        {
+          "level": 3,
+          "text": "红烧牛排饭"
+        },
+        {
+          "level": 3,
+          "text": "肉蛋堡"
+        },
+        {
+          "level": 3,
+          "text": "滑蛋叉烧饭"
+        },
+        {
+          "level": 3,
+          "text": "杂菌拌饭"
+        },
+        {
+          "level": 3,
+          "text": "广式云吞面"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 78,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-390-cafeteria.png"
+    },
+    {
+      "viewport": "390",
+      "route": "auth",
+      "title": "校园邮箱认证｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "一封来自燕园的食味通行信"
+        },
+        {
+          "level": 2,
+          "text": "先报上你的 10 位学号"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 37,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-390-auth.png"
+    },
+    {
+      "viewport": "390",
+      "route": "contribute",
+      "title": "菜单共建｜燕食乡",
+      "h1Count": 1,
+      "headings": [
+        {
+          "level": 1,
+          "text": "你多补一道菜，下一位同学就少猜一次。"
+        },
+        {
+          "level": 2,
+          "text": "补全菜单"
+        },
+        {
+          "level": 2,
+          "text": "纠错更新"
+        },
+        {
+          "level": 2,
+          "text": "把空白食堂补成第一张菜单"
+        },
+        {
+          "level": 3,
+          "text": "勺园食堂"
+        },
+        {
+          "level": 3,
+          "text": "松林餐厅"
+        },
+        {
+          "level": 2,
+          "text": "最近提交"
+        },
+        {
+          "level": 3,
+          "text": "登录后保留你的每一次贡献"
+        },
+        {
+          "level": 3,
+          "text": "快速入口"
+        },
+        {
+          "level": 3,
+          "text": "项目说明"
+        }
+      ],
+      "headingSkips": [],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "contrastChecked": 63,
+      "contrastFailures": [],
+      "runtimeErrors": [],
+      "focusChecked": 14,
+      "focusFailures": [],
+      "screenshot": "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\ux-390-contribute.png"
+    }
+  ],
+  "reducedMotion": {
+    "introRemoved": true,
+    "runningAnimations": 0,
+    "mainOpacity": "1"
+  },
+  "summary": {
+    "checks": 10,
+    "hierarchyPass": true,
+    "overflowPass": true,
+    "imagesPass": true,
+    "contrastFailures": 0,
+    "focusFailures": 0,
+    "reducedMotionPass": true
+  }
+}

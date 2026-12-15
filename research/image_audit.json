@@ -1,0 +1,531 @@
+{
+  "count": 56,
+  "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+  ],
+  "cafeteria_counts": {
+    "佟园食堂": 1,
+    "农园食堂": 10,
+    "学一食堂": 2,
+    "学五食堂": 12,
+    "家园食堂": 8,
+    "燕南食堂": 6,
+    "畅春园": 4,
+    "艺园食堂": 13
+  },
+  "duplicate_dhash_groups": [
+    [
+      "45-黑椒牛肉盖饭.jpg",
+      "54-小炒牛肉盖饭.jpg"
+    ],
+    [
+      "48-回锅肉盖饭.jpg",
+      "50-辣椒炒肉盖饭.jpg"
+    ]
+  ],
+  "images": [
+    {
+      "number": 1,
+      "filename": "1-海南鸡饭.jpg",
+      "cafeteria": "畅春园",
+      "width": 1080,
+      "height": 720,
+      "dhash": "9b333d7d71717332"
+    },
+    {
+      "number": 2,
+      "filename": "02-黑椒鸡排铁板饭.jpg",
+      "cafeteria": "畅春园",
+      "width": 1280,
+      "height": 1706,
+      "dhash": "91f9c0f3e33be466"
+    },
+    {
+      "number": 3,
+      "filename": "03-水煮牛肉拌面.jpg",
+      "cafeteria": "畅春园",
+      "width": 1080,
+      "height": 1080,
+      "dhash": "f0eca73171b6cc69"
+    },
+    {
+      "number": 4,
+      "filename": "04-土豆泥辣子鸡拌面.jpg",
+      "cafeteria": "畅春园",
+      "width": 1563,
+      "height": 1280,
+      "dhash": "b76361c5757d330e"
+    },
+    {
+      "number": 5,
+      "filename": "05-半只鸡米线.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1279,
+      "height": 1706,
+      "dhash": "a2e1c1859d130685"
+    },
+    {
+      "number": 6,
+      "filename": "06-脆皮五花肉拌饭.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1279,
+      "height": 1706,
+      "dhash": "f0ff41e14307e0e2"
+    },
+    {
+      "number": 7,
+      "filename": "07-广式云吞面.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1284,
+      "height": 1284,
+      "dhash": "68ec868606a2946a"
+    },
+    {
+      "number": 8,
+      "filename": "08-红烧牛排饭.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1080,
+      "height": 1279,
+      "dhash": "f831c1c2c5c16326"
+    },
+    {
+      "number": 9,
+      "filename": "09-滑蛋叉烧饭.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1279,
+      "height": 1706,
+      "dhash": "f10c7bf195310381"
+    },
+    {
+      "number": 10,
+      "filename": "10-烤五花肉拌饭.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1279,
+      "height": 1706,
+      "dhash": "0c86f96cca6a72c5"
+    },
+    {
+      "number": 11,
+      "filename": "11-肉蛋堡.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1080,
+      "height": 810,
+      "dhash": "3f3f27c1a19dc8cd"
+    },
+    {
+      "number": 12,
+      "filename": "12-杂菌拌饭.jpg",
+      "cafeteria": "家园食堂",
+      "width": 1279,
+      "height": 1706,
+      "dhash": "f8e8866256388200"
+    },
+    {
+      "number": 13,
+      "filename": "13-过油肉拌面.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1193,
+      "height": 1116,
+      "dhash": "0e22f0e8dc6d1bc7"
+    },
+    {
+      "number": 14,
+      "filename": "14-九层塔炒猪肉碎.jpg",
+      "cafeteria": "农园食堂",
+      "width": 609,
+      "height": 603,
+      "dhash": "0e6379cca4e563bf"
+    },
+    {
+      "number": 15,
+      "filename": "15-拉丝番茄炒蛋.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1080,
+      "height": 720,
+      "dhash": "07d3f1e0e0f1f307"
+    },
+    {
+      "number": 16,
+      "filename": "16-荔枝排骨汤.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "33f8fc9ec4c6c2c0"
+    },
+    {
+      "number": 17,
+      "filename": "17-玛莎曼咖喱牛腩.jpg",
+      "cafeteria": "农园食堂",
+      "width": 717,
+      "height": 598,
+      "dhash": "1e6bcfc589c16333"
+    },
+    {
+      "number": 18,
+      "filename": "18-木瓜老鸡汤.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "31fcf6b6c6c0c0e0"
+    },
+    {
+      "number": 19,
+      "filename": "19-木桶紫苏鳝片饭.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1080,
+      "height": 895,
+      "dhash": "83715ab4baa2e4e2"
+    },
+    {
+      "number": 20,
+      "filename": "20-泰式香辣罗非鱼.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1009,
+      "height": 709,
+      "dhash": "0f3361cdd561338e"
+    },
+    {
+      "number": 21,
+      "filename": "21-宜宾燃面.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1280,
+      "height": 1707,
+      "dhash": "fe71e4bcf0c8f080"
+    },
+    {
+      "number": 22,
+      "filename": "22-重庆烧鸡公.jpg",
+      "cafeteria": "农园食堂",
+      "width": 1080,
+      "height": 720,
+      "dhash": "c5d1b1e4e8e9f107"
+    },
+    {
+      "number": 23,
+      "filename": "23-翘脚牛肉.jpg",
+      "cafeteria": "佟园食堂",
+      "width": 1080,
+      "height": 720,
+      "dhash": "56c8883c0c0c9cf1"
+    },
+    {
+      "number": 24,
+      "filename": "24-安格斯芝士牛排饭.jpg",
+      "cafeteria": "学五食堂",
+      "width": 960,
+      "height": 720,
+      "dhash": "062f59557ab48cc8"
+    },
+    {
+      "number": 25,
+      "filename": "25-黑椒烤牛肉披萨.jpg",
+      "cafeteria": "学五食堂",
+      "width": 1080,
+      "height": 811,
+      "dhash": "2068cc42931df4ed"
+    },
+    {
+      "number": 26,
+      "filename": "26-黑椒牛肉烩意面.jpg",
+      "cafeteria": "学五食堂",
+      "width": 960,
+      "height": 720,
+      "dhash": "07bb7171d9999ae0"
+    },
+    {
+      "number": 27,
+      "filename": "27-金汤全家福面.jpg",
+      "cafeteria": "学五食堂",
+      "width": 1707,
+      "height": 1280,
+      "dhash": "84085339597b338e"
+    },
+    {
+      "number": 28,
+      "filename": "28-口蘑炒牛肉拌面.jpg",
+      "cafeteria": "学五食堂",
+      "width": 960,
+      "height": 720,
+      "dhash": "1f3733717168d2e0"
+    },
+    {
+      "number": 29,
+      "filename": "29-梅干菜烧大刀肉面.jpg",
+      "cafeteria": "学五食堂",
+      "width": 960,
+      "height": 720,
+      "dhash": "031373d9d9f993c0"
+    },
+    {
+      "number": 30,
+      "filename": "30-奶油蘑菇鸡肉芝士焗饭.jpg",
+      "cafeteria": "学五食堂",
+      "width": 960,
+      "height": 720,
+      "dhash": "1f6bd11a8d210793"
+    },
+    {
+      "number": 31,
+      "filename": "31-啤酒鸭套餐.jpg",
+      "cafeteria": "学五食堂",
+      "width": 1080,
+      "height": 720,
+      "dhash": "1f276371692996e8"
+    },
+    {
+      "number": 32,
+      "filename": "32-热汤水饺.jpg",
+      "cafeteria": "学五食堂",
+      "width": 960,
+      "height": 720,
+      "dhash": "0761a2ca695654cf"
+    },
+    {
+      "number": 33,
+      "filename": "33-酸菜肥牛小煲米线.jpg",
+      "cafeteria": "学五食堂",
+      "width": 1039,
+      "height": 1280,
+      "dhash": "8e9bf1f4fcf18f8c"
+    },
+    {
+      "number": 34,
+      "filename": "34-小鸡炖蘑菇面.jpg",
+      "cafeteria": "学五食堂",
+      "width": 960,
+      "height": 720,
+      "dhash": "1d377361d170d2e0"
+    },
+    {
+      "number": 35,
+      "filename": "35-孜然烤肉套餐.jpg",
+      "cafeteria": "学五食堂",
+      "width": 1080,
+      "height": 720,
+      "dhash": "1f0f67717131924c"
+    },
+    {
+      "number": 36,
+      "filename": "36-襄阳牛肉面.jpg",
+      "cafeteria": "学一食堂",
+      "width": 1707,
+      "height": 1280,
+      "dhash": "ce3333737d33328e"
+    },
+    {
+      "number": 37,
+      "filename": "37-猪头肉五福卷饼.jpg",
+      "cafeteria": "学一食堂",
+      "width": 1276,
+      "height": 1276,
+      "dhash": "38dcd27030b88c81"
+    },
+    {
+      "number": 38,
+      "filename": "38-脆哨娃娃菜.jpg",
+      "cafeteria": "燕南食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "0723317169e56933"
+    },
+    {
+      "number": 39,
+      "filename": "39-腊肠滑蛋饭.jpg",
+      "cafeteria": "燕南食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "1371706d69724c71"
+    },
+    {
+      "number": 40,
+      "filename": "40-卤鹅胗.jpg",
+      "cafeteria": "燕南食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "060d396970e04120"
+    },
+    {
+      "number": 41,
+      "filename": "41-香菇肉酱拌饭.jpg",
+      "cafeteria": "燕南食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "0731f0e4c8e0e478"
+    },
+    {
+      "number": 42,
+      "filename": "42-香辣煎肉拌饭.jpg",
+      "cafeteria": "燕南食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "0631686c6ce86171"
+    },
+    {
+      "number": 43,
+      "filename": "43-蟹柳滑蛋饭.jpg",
+      "cafeteria": "燕南食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "0f63634141c54973"
+    },
+    {
+      "number": 44,
+      "filename": "44-鹌鹑蛋烧牛肉盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 872,
+      "dhash": "5f1b2f6f4f4f4f1e"
+    },
+    {
+      "number": 45,
+      "filename": "45-黑椒牛肉盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "7b1f1f3fe7676f9e"
+    },
+    {
+      "number": 46,
+      "filename": "46-黑椒肉丁盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "3b5f1d1f7767279e"
+    },
+    {
+      "number": 47,
+      "filename": "47-滑蛋虾仁盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "7ea7c7cdc9c9c3e7"
+    },
+    {
+      "number": 48,
+      "filename": "48-回锅肉盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "371f1b4f4f4f4f9f"
+    },
+    {
+      "number": 49,
+      "filename": "49-腊肉烟笋盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "3b1f2f6f4f4f4f9e"
+    },
+    {
+      "number": 50,
+      "filename": "50-辣椒炒肉盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "371f1b4f4f4f4f9f"
+    },
+    {
+      "number": 51,
+      "filename": "51-水煮牛柳盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1842,
+      "height": 1228,
+      "dhash": "4fcb9967c7c9e3f3"
+    },
+    {
+      "number": 52,
+      "filename": "52-小炒肥肠盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 931,
+      "dhash": "5b1d3d3577676f1e"
+    },
+    {
+      "number": 53,
+      "filename": "53-小炒鸡腿肉盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "5e47c7cdcdd9cbe7"
+    },
+    {
+      "number": 54,
+      "filename": "54-小炒牛肉盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "7b1f1f3fe7676f9e"
+    },
+    {
+      "number": 55,
+      "filename": "55-小炒腰花盖饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1280,
+      "height": 853,
+      "dhash": "be1b3d65656b1bd6"
+    },
+    {
+      "number": 56,
+      "filename": "56-黄焖鸡米饭.jpg",
+      "cafeteria": "艺园食堂",
+      "width": 1734,
+      "height": 1280,
+      "dhash": "b33072d35319e5e7"
+    }
+  ]
+}

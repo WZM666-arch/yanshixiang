@@ -1,0 +1,9 @@
+.runtime/
+.runtime-*/
+tmp/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.pid
+research/sw-profile*/

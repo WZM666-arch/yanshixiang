@@ -1,0 +1,84 @@
+{
+  "source": "燕食乡网站/js/data.js",
+  "dishCount": 56,
+  "flavorRadar": {
+    "unit": "道菜",
+    "scale": "按最大类目 13 道归一化到 100",
+    "axes": [
+      { "label": "咸鲜", "count": 13, "normalized": 100.0 },
+      { "label": "香辣/麻辣", "count": 11, "normalized": 84.6 },
+      { "label": "咸香/咸甜", "count": 8, "normalized": 61.5 },
+      { "label": "酱香/卤香/浓香", "count": 8, "normalized": 61.5 },
+      { "label": "椒香/孜然", "count": 6, "normalized": 46.2 },
+      { "label": "酸甜/清甜/酸香", "count": 4, "normalized": 30.8 },
+      { "label": "微辣", "count": 3, "normalized": 23.1 },
+      { "label": "奶香/清淡", "count": 3, "normalized": 23.1 }
+    ],
+    "rawFlavorCounts": {
+      "咸鲜": 13,
+      "香辣": 9,
+      "咸香": 7,
+      "酱香": 6,
+      "椒香": 5,
+      "微辣": 3,
+      "麻辣": 2,
+      "奶香": 2,
+      "清甜": 2,
+      "卤香": 1,
+      "浓香": 1,
+      "清淡": 1,
+      "酸甜": 1,
+      "酸香": 1,
+      "咸甜": 1,
+      "孜然味": 1
+    }
+  },
+  "priceDistribution": {
+    "valueBasis": "priceValue（多规格按最低可购价格）",
+    "min": 5,
+    "max": 32,
+    "mean": 14.56,
+    "median": 15.5,
+    "q1": 12,
+    "q3": 18,
+    "bins": [
+      { "label": "≤¥10", "count": 12, "share": 21.4 },
+      { "label": "¥11–15", "count": 16, "share": 28.6 },
+      { "label": "¥16–18", "count": 24, "share": 42.9 },
+      { "label": "¥19–25", "count": 2, "share": 3.6 },
+      { "label": ">¥25", "count": 2, "share": 3.6 }
+    ]
+  },
+  "cafeteriaMap": {
+    "note": "示意布局，不按真实经纬度或步行距离绘制",
+    "entries": [
+      { "name": "畅春园食堂", "count": 4, "x": 15, "y": 22, "status": "open" },
+      { "name": "农园食堂", "count": 10, "x": 40, "y": 16, "status": "open" },
+      { "name": "艺园食堂", "count": 13, "x": 65, "y": 20, "status": "open" },
+      { "name": "学五食堂", "count": 12, "x": 82, "y": 34, "status": "open" },
+      { "name": "家园食堂", "count": 8, "x": 67, "y": 46, "status": "open" },
+      { "name": "燕南食堂", "count": 6, "x": 48, "y": 50, "status": "open" },
+      { "name": "学一食堂", "count": 2, "x": 30, "y": 46, "status": "open" },
+      { "name": "佟园食堂", "count": 1, "x": 18, "y": 66, "status": "open" },
+      { "name": "勺园食堂", "count": 0, "x": 48, "y": 76, "status": "pending" },
+      { "name": "松林餐厅", "count": 0, "x": 78, "y": 73, "status": "pending" }
+    ]
+  },
+  "encodingProposals": {
+    "map": [
+      "大小映射：圆点面积对应已收录菜品数；待补录入口使用空心虚线圆",
+      "分区映射：以未名湖水纹与博雅塔中轴做示意骨架，食堂节点落在四个饮食片区",
+      "密度映射：节点旁仅显示菜数，选中后显示楼层/口味/供应时段"
+    ],
+    "radar": [
+      "面积映射：八轴雷达的多边形面积表达总体风味重心",
+      "排序映射：按频次从 12 点方向顺时针降序，直接读出咸鲜与辣味双峰",
+      "标注映射：轴上同时显示归一化值与原始菜数，避免只看形状误判"
+    ],
+    "price": [
+      "分箱柱形：使用五个可解释价格带，不制造连续精确曲线",
+      "分位数参照：同时标出中位数 ¥15.5 与四分位区间 ¥12–18",
+      "区间带映射：用三段价格带（平价/主力/高价）解释 92.9% 菜品集中在 ¥18 内"
+    ]
+  }
+}

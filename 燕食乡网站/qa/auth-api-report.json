@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-12-15T13:14:14Z",
+  "summary": {
+    "checks": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "初始会话为未认证",
+      "pass": true,
+      "details": {
+        "authenticated": false
+      }
+    },
+    {
+      "name": "服务端拒绝非法校园邮箱：240001234",
+      "pass": true,
+      "details": {
+        "status": 400,
+        "fieldError": "请输入 10 位数字邮箱前缀，格式为 10 位数字@stu.pku.edu.cn"
+      }
+    },
+    {
+      "name": "服务端拒绝非法校园邮箱：240001234a@stu.pku.edu.cn",
+      "pass": true,
+      "details": {
+        "status": 400,
+        "fieldError": "请输入 10 位数字邮箱前缀，格式为 10 位数字@stu.pku.edu.cn"
+      }
+    },
+    {
+      "name": "服务端拒绝非法校园邮箱：2400012345@gmail.com",
+      "pass": true,
+      "details": {
+        "status": 400,
+        "fieldError": "请输入 10 位数字邮箱前缀，格式为 10 位数字@stu.pku.edu.cn"
+      }
+    },
+    {
+      "name": "服务端拒绝非法校园邮箱：24000123456@stu.pku.edu.cn",
+      "pass": true,
+      "details": {
+        "status": 400,
+        "fieldError": "请输入 10 位数字邮箱前缀，格式为 10 位数字@stu.pku.edu.cn"
+      }
+    },
+    {
+      "name": "合法校园邮箱生成受控演示验证码",
+      "pass": true,
+      "details": {
+        "email": "2400471190@stu.pku.edu.cn",
+        "expiresIn": 600
+      }
+    },
+    {
+      "name": "同一邮箱重复获取验证码触发倒计时限制",
+      "pass": true,
+      "details": {
+        "status": 429,
+        "cooldown": 60
+      }
+    },
+    {
+      "name": "验证码仅以加盐哈希保存且具备有效期",
+      "pass": true,
+      "details": {
+        "hashLength": 64
+      }
+    },
+    {
+      "name": "错误验证码返回内联错误和剩余尝试次数",
+      "pass": true,
+      "details": {
+        "status": 400,
+        "remainingAttempts": 4
+      }
+    },
+    {
+      "name": "正确验证码建立 HttpOnly 服务端会话",
+      "pass": true,
+      "details": {
+        "status": 200,
+        "verified": true
+      }
+    },
+    {
+      "name": "会话 Cookie 可恢复已认证身份",
+      "pass": true,
+      "details": {
+        "email": "2400471190@stu.pku.edu.cn",
+        "verifiedAt": "2026-12-15T13:14:14.485455+00:00"
+      }
+    },
+    {
+      "name": "已使用验证码不能重复兑换会话",
+      "pass": true,
+      "details": {
+        "status": 400,
+        "error": "验证码已失效，请重新获取"
+      }
+    },
+    {
+      "name": "未认证请求不能提交菜单共建",
+      "pass": true,
+      "details": {
+        "status": 401,
+        "error": "请先完成校园邮箱认证"
+      }
+    },
+    {
+      "name": "服务端拒绝不支持的图片类型",
+      "pass": true,
+      "details": {
+        "status": 400,
+        "error": "仅支持 JPG、PNG 或 WebP 图片"
+      }
+    },
+    {
+      "name": "认证用户可提交带图片的新菜补全",
+      "pass": true,
+      "details": {
+        "status": 201,
+        "id": "M179734045457988d6"
+      }
+    },
+    {
+      "name": "上传图片仅向所属认证用户开放",
+      "pass": true,
+      "details": {
+        "status": 200,
+        "bytes": 68
+      }
+    },
+    {
+      "name": "未认证访问私有上传图片被拒绝",
+      "pass": true,
+      "details": {
+        "status": 403
+      }
+    },
+    {
+      "name": "刷新后可读取当前认证用户的待核验记录",
+      "pass": true,
+      "details": {
+        "count": 1
+      }
+    },
+    {
+      "name": "退出认证删除服务端会话",
+      "pass": true,
+      "details": {
+        "logoutStatus": 200,
+        "sessionStatus": 200
+      }
+    },
+    {
+      "name": "生产 SMTP 邮件正文包含验证码与有效期",
+      "pass": true,
+      "details": {
+        "endpoint": "smtp.example.test:2525:15",
+        "subject": "【燕食乡】校园邮箱验证码"
+      }
+    }
+  ]
+}

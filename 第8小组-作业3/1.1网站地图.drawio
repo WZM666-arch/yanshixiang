@@ -1,0 +1,95 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="Pc9wYs5cxSpx8c7h-HVw">
+    <mxGraphModel dx="1278" dy="881" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-18" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-3" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-19" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-3" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-20" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-3" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;shadow=1;" value="&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&lt;b&gt;燕食香食堂菜品网站&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-27" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-6" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;shadow=1;" value="首页" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-29" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-7" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;shadow=1;" value="社区" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-34" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-8" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;shadow=1;" value="我的" vertex="1">
+          <mxGeometry height="60" width="120" x="590" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-38" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-22" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-36">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="90" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="活动公告" vertex="1">
+          <mxGeometry height="50" width="70" x="300" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="搜索入口" vertex="1">
+          <mxGeometry height="50" width="70" x="400" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="食堂卡片" vertex="1">
+          <mxGeometry height="50" width="70" x="300" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="今日推荐" vertex="1">
+          <mxGeometry height="50" width="70" x="400" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-45" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-26" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-39">
+          <mxGeometry relative="1" x="-0.0041" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-46" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-26" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-26" parent="1" style="shape=ext;double=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=light-dark(#121212, #959595);opacity=40;opacityGroup=1;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="160" width="191.25" x="284.38" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="动态广场" vertex="1">
+          <mxGeometry height="50" width="70" x="75" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="个人资料" vertex="1">
+          <mxGeometry height="50" width="70" x="570" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="我的收藏" vertex="1">
+          <mxGeometry height="50" width="70" x="620" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="设置中心" vertex="1">
+          <mxGeometry height="50" width="70" x="670" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-33" parent="1" style="shape=ext;double=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=light-dark(#121212, #959595);opacity=40;opacityGroup=1;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="160" width="200" x="550" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;shadow=1;" value="活动详情页" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-42" edge="1" parent="1" source="BMg8xoDFbLQZnDywNPjv-39" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;elbow=vertical;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="BMg8xoDFbLQZnDywNPjv-40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-39" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;shadow=1;" value="菜品列表页" vertex="1">
+          <mxGeometry height="60" width="120" x="230" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="BMg8xoDFbLQZnDywNPjv-40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;shadow=1;" value="菜品详情页" vertex="1">
+          <mxGeometry height="60" width="120" x="414" y="630" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

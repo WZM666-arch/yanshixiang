@@ -1,0 +1,2170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>燕食乡｜3 页面 × 3 布局方向对比</title>
+    <style>
+      :root {
+        --ink: #17212b;
+        --muted: #66717b;
+        --paper: #f5f3ed;
+        --line: #c9ceca;
+        --review-bg: #dce1dc;
+        --red: #a32b3e;
+        --blue: #155f7c;
+        --blue-deep: #0c3e52;
+        --signal: #d7ff57;
+        --amber: #f0b84e;
+        --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC",
+          system-ui, sans-serif;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--review-bg);
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          linear-gradient(rgba(23, 33, 43, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 33, 43, 0.035) 1px, transparent 1px),
+          var(--review-bg);
+        background-size: 24px 24px;
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .mockup {
+        cursor: zoom-in;
+      }
+
+      .mockup:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+
+      .page {
+        width: min(1560px, 100%);
+        margin: 0 auto;
+        padding: 14px 18px 18px;
+      }
+
+      .topbar {
+        position: relative;
+        display: grid;
+        min-height: 72px;
+        padding: 10px 18px;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 18px;
+        overflow: hidden;
+        background: #111a22;
+        color: #f9f5ea;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 27px) 100%, 0 100%);
+      }
+
+      .topbar::after {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 160px;
+        height: 100%;
+        background:
+          linear-gradient(135deg, transparent 42%, rgba(163, 43, 62, 0.95) 42% 58%, transparent 58%),
+          repeating-linear-gradient(90deg, transparent 0 11px, rgba(255, 255, 255, 0.06) 11px 12px);
+        content: "";
+        pointer-events: none;
+      }
+
+      .brief-mark {
+        display: grid;
+        width: 38px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid rgba(249, 245, 234, 0.45);
+        color: #f9f5ea;
+        font-size: 20px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .brief-copy {
+        min-width: 0;
+      }
+
+      .brief-copy span {
+        display: block;
+        color: #a9c4cd;
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+      }
+
+      .brief-copy h1 {
+        margin: 3px 0 0;
+        font-size: clamp(18px, 2vw, 27px);
+        font-weight: 850;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+      }
+
+      .top-controls {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        padding-right: 38px;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .top-controls button {
+        min-height: 32px;
+        padding: 0 11px;
+        border: 1px solid rgba(249, 245, 234, 0.24);
+        background: transparent;
+        color: rgba(249, 245, 234, 0.72);
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .top-controls button:hover,
+      .top-controls button:focus-visible {
+        border-color: #f9f5ea;
+        color: #fff;
+        outline: none;
+      }
+
+      .top-controls button[aria-pressed="true"] {
+        border-color: var(--signal);
+        background: var(--signal);
+        color: #152028;
+      }
+
+      .board-scroll {
+        margin-top: 12px;
+        overflow-x: auto;
+        scrollbar-color: #7f8b91 transparent;
+      }
+
+      .comparison-board {
+        display: grid;
+        min-width: 1170px;
+        grid-template-columns: 72px repeat(3, minmax(0, 1fr));
+        grid-template-rows: 48px repeat(3, 244px);
+        gap: 8px;
+      }
+
+      .corner-label,
+      .direction-head,
+      .row-label {
+        min-width: 0;
+      }
+
+      .corner-label {
+        display: grid;
+        place-items: center;
+        border: 1px solid #aab4b3;
+        background: #cfd6d2;
+        color: #354047;
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.45;
+        text-align: center;
+      }
+
+      .direction-head {
+        position: relative;
+        display: flex;
+        padding: 8px 13px;
+        align-items: center;
+        gap: 11px;
+        overflow: hidden;
+      }
+
+      .direction-head::after {
+        position: absolute;
+        right: 9px;
+        bottom: 6px;
+        font-family: var(--mono);
+        font-size: 29px;
+        font-weight: 900;
+        line-height: 1;
+        opacity: 0.09;
+        pointer-events: none;
+      }
+
+      .direction-head b {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid currentColor;
+        font-family: var(--mono);
+        font-size: 14px;
+      }
+
+      .direction-head h2 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 850;
+        letter-spacing: -0.01em;
+      }
+
+      .direction-head p {
+        margin: 2px 0 0;
+        font-size: 8px;
+        line-height: 1.35;
+        opacity: 0.72;
+      }
+
+      .direction-head--a {
+        background: #d8e8eb;
+        color: #0c4a60;
+      }
+
+      .direction-head--a p {
+        color: #174c5e;
+        opacity: 1;
+      }
+
+      .direction-head--a::after {
+        content: "A";
+      }
+
+      .direction-head--b {
+        background: #171717;
+        color: #f5eee0;
+      }
+
+      .direction-head--b::after {
+        content: "B";
+      }
+
+      .direction-head--c {
+        background: #20282d;
+        color: var(--signal);
+      }
+
+      .direction-head--c::after {
+        content: "C";
+      }
+
+      .row-label {
+        position: relative;
+        display: flex;
+        padding: 12px 6px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+        background: #1c2932;
+        color: #f7f4ec;
+        text-align: center;
+      }
+
+      .row-label::before {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent 0 8px,
+          rgba(255, 255, 255, 0.045) 8px 9px
+        );
+        content: "";
+      }
+
+      .row-label strong,
+      .row-label span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .row-label strong {
+        font-family: var(--mono);
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .row-label span {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        line-height: 1.25;
+        writing-mode: vertical-rl;
+      }
+
+      .row-label small {
+        position: relative;
+        z-index: 1;
+        color: #9cb0ba;
+        font-family: var(--mono);
+        font-size: 7px;
+        letter-spacing: 0.09em;
+      }
+
+      .mockup {
+        position: relative;
+        min-width: 0;
+        height: 244px;
+        overflow: hidden;
+        border: 1px solid rgba(23, 33, 43, 0.24);
+        box-shadow: 0 3px 0 rgba(23, 33, 43, 0.12);
+        transition:
+          opacity 180ms ease,
+          filter 180ms ease,
+          transform 180ms ease;
+      }
+
+      .mockup:hover {
+        z-index: 2;
+        box-shadow: 0 7px 18px rgba(23, 33, 43, 0.16);
+        transform: translateY(-2px);
+      }
+
+      .comparison-board[data-view="home"] .mockup:not([data-page="home"]),
+      .comparison-board[data-view="list"] .mockup:not([data-page="list"]),
+      .comparison-board[data-view="community"] .mockup:not([data-page="community"]) {
+        opacity: 0.17;
+        filter: saturate(0.25);
+      }
+
+      .mini-nav {
+        display: flex;
+        height: 25px;
+        padding: 0 9px;
+        align-items: center;
+        gap: 8px;
+        font-size: 7px;
+        font-weight: 700;
+      }
+
+      .mini-nav b {
+        margin-right: auto;
+        font-size: 9px;
+        font-weight: 900;
+      }
+
+      .mini-nav em {
+        padding: 2px 6px;
+        font-style: normal;
+      }
+
+      .tiny-label {
+        font-family: var(--mono);
+        font-size: 6px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .cell-tag {
+        position: absolute;
+        z-index: 6;
+        right: 0;
+        bottom: 0;
+        padding: 3px 6px;
+        font-family: var(--mono);
+        font-size: 6px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      /* A — Atlas / map-led */
+      .atlas {
+        background:
+          linear-gradient(rgba(12, 62, 82, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(12, 62, 82, 0.08) 1px, transparent 1px),
+          #e8f1ef;
+        background-size: 13px 13px;
+        color: #0c3e52;
+      }
+
+      .atlas .mini-nav {
+        border-bottom: 1px solid rgba(12, 62, 82, 0.18);
+        background: #f2f7f5;
+      }
+
+      .atlas .mini-nav em {
+        background: #0c3e52;
+        color: #f4fbf8;
+      }
+
+      .atlas .cell-tag {
+        background: #0c3e52;
+        color: #f4fbf8;
+      }
+
+      .old-map {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        pointer-events: none;
+      }
+
+      .old-map text {
+        font-family: var(--sans);
+        font-weight: 800;
+      }
+
+      .map-home .old-map {
+        top: 25px;
+        height: 219px;
+      }
+
+      .home-a-copy {
+        position: absolute;
+        z-index: 2;
+        top: 35px;
+        left: 13px;
+        width: 43%;
+        padding: 11px 12px 10px;
+        border-left: 4px solid var(--red);
+        background: rgba(247, 251, 248, 0.94);
+        box-shadow: 0 8px 24px rgba(12, 62, 82, 0.12);
+      }
+
+      .home-a-copy h3 {
+        margin: 3px 0 0;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.07em;
+        line-height: 1;
+      }
+
+      .home-a-copy p {
+        margin: 5px 0 8px;
+        color: #49616a;
+        font-size: 7px;
+        line-height: 1.55;
+      }
+
+      .atlas-search {
+        display: flex;
+        height: 25px;
+        padding: 0 7px;
+        align-items: center;
+        justify-content: space-between;
+        background: #0c3e52;
+        color: #fff;
+        font-size: 7px;
+      }
+
+      .atlas-search b {
+        color: var(--signal);
+        font-size: 6px;
+      }
+
+      .atlas-route {
+        position: absolute;
+        z-index: 3;
+        bottom: 12px;
+        left: 13px;
+        display: flex;
+        padding: 6px 8px;
+        align-items: center;
+        gap: 7px;
+        background: #a32b3e;
+        color: #fff;
+        font-size: 7px;
+        box-shadow: 4px 4px 0 rgba(12, 62, 82, 0.2);
+      }
+
+      .atlas-route b {
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .map-pin-label {
+        font-size: 6.5px;
+        fill: #103d4c;
+      }
+
+      .map-pending circle {
+        fill: #f4f9f7;
+        stroke: #2d8299;
+        stroke-width: 1;
+        stroke-dasharray: 2 2;
+      }
+
+      .map-pending text {
+        fill: #4c6b75;
+      }
+
+      .list-a-rail {
+        position: absolute;
+        z-index: 2;
+        inset: 25px auto 0 0;
+        width: 47%;
+        padding: 9px 7px;
+        border-right: 1px solid rgba(12, 62, 82, 0.18);
+        background: rgba(242, 247, 245, 0.96);
+        box-shadow: 5px 0 14px rgba(12, 62, 82, 0.08);
+      }
+
+      .list-a-rail h3 {
+        margin: 2px 0 6px;
+        font-size: 17px;
+        line-height: 1.05;
+      }
+
+      .list-a-rail .atlas-search {
+        height: 22px;
+        margin-bottom: 5px;
+      }
+
+      .mini-filter-row {
+        display: flex;
+        margin-top: 5px;
+        gap: 3px;
+        flex-wrap: wrap;
+      }
+
+      .mini-filter-row span {
+        padding: 2px 5px;
+        border: 1px solid rgba(12, 62, 82, 0.24);
+        background: #fff;
+        font-size: 6px;
+      }
+
+      .mini-filter-row span:first-child {
+        background: #0c3e52;
+        color: white;
+      }
+
+      .menu-picked {
+        display: flex;
+        margin-top: 7px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        font-size: 5.5px;
+      }
+
+      .menu-picked b {
+        font-size: 7.5px;
+      }
+
+      .menu-picked span {
+        color: var(--red);
+        font-weight: 800;
+      }
+
+      .dish-mini-grid {
+        display: grid;
+        margin-top: 4px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px;
+      }
+
+      .dish-mini-grid > div {
+        display: flex;
+        min-width: 0;
+        min-height: 22px;
+        padding: 3px 3px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2px;
+        border-left: 2px solid #2d8299;
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 5.6px;
+      }
+
+      .dish-mini-grid > div:first-child {
+        border-left-color: var(--red);
+      }
+
+      .dish-mini-grid span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .dish-mini-grid em {
+        color: var(--red);
+        font-size: 5.5px;
+        font-style: normal;
+        font-weight: 800;
+      }
+
+      .community-a .old-map {
+        inset: 25px 0 0;
+        height: 219px;
+      }
+
+      .community-a-feed {
+        position: absolute;
+        z-index: 3;
+        top: 35px;
+        right: 10px;
+        width: 44%;
+        display: grid;
+        gap: 5px;
+      }
+
+      .community-a-feed > div {
+        padding: 7px 8px;
+        border-left: 3px solid var(--red);
+        background: rgba(248, 251, 248, 0.95);
+        box-shadow: 0 4px 12px rgba(12, 62, 82, 0.1);
+      }
+
+      .community-a-feed b {
+        display: block;
+        font-size: 7px;
+      }
+
+      .community-a-feed span {
+        display: block;
+        margin-top: 2px;
+        color: #50636b;
+        font-size: 6px;
+        line-height: 1.4;
+      }
+
+      /* B — Editorial / print-led */
+      .editorial {
+        background: #f0ede5;
+        color: #171717;
+      }
+
+      .editorial .mini-nav {
+        border-bottom: 2px solid #171717;
+        background: #171717;
+        color: #f3eee4;
+      }
+
+      .editorial .mini-nav em {
+        border: 1px solid rgba(243, 238, 228, 0.5);
+      }
+
+      .editorial .cell-tag {
+        background: #171717;
+        color: #f3eee4;
+      }
+
+      .editorial-home-body {
+        display: grid;
+        height: 219px;
+        padding: 8px 11px 8px;
+        grid-template-columns: 0.86fr 1.14fr;
+        grid-template-rows: 1fr auto;
+        gap: 0 12px;
+      }
+
+      .editorial-headline {
+        position: relative;
+        padding-right: 10px;
+        border-right: 1px solid #1a1a1a;
+      }
+
+      .editorial-headline .tiny-label {
+        color: #8b2636;
+      }
+
+      .editorial-headline h3 {
+        margin: 5px 0 0;
+        font-size: clamp(28px, 3.6vw, 43px);
+        font-weight: 950;
+        letter-spacing: -0.11em;
+        line-height: 0.84;
+      }
+
+      .editorial-headline h3 span {
+        display: block;
+        margin-left: 22px;
+        color: #a32b3e;
+      }
+
+      .editorial-headline p {
+        max-width: 140px;
+        margin: 8px 0 0;
+        font-size: 7px;
+        line-height: 1.55;
+      }
+
+      .editorial-feature {
+        position: relative;
+        display: grid;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) 118px;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .editorial-feature-copy {
+        display: flex;
+        padding-top: 2px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .editorial-feature-copy b {
+        color: #a32b3e;
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .editorial-feature-copy h4 {
+        margin: 4px 0 0;
+        font-size: 19px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .editorial-feature-copy p {
+        margin: 6px 0 0;
+        color: #53504b;
+        font-size: 7px;
+        line-height: 1.55;
+      }
+
+      .editorial-feature-copy strong {
+        margin-top: auto;
+        color: #a32b3e;
+        font-family: var(--mono);
+        font-size: 16px;
+      }
+
+      .editorial-feature img {
+        width: 118px;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.9) contrast(1.05);
+        clip-path: polygon(0 0, 100% 0, 100% 88%, 86% 100%, 0 100%);
+      }
+
+      .editorial-ticker {
+        display: grid;
+        grid-column: 1 / -1;
+        padding-top: 6px;
+        grid-template-columns: 1.2fr 0.9fr 0.9fr;
+        gap: 8px;
+        border-top: 3px double #171717;
+      }
+
+      .editorial-ticker div {
+        min-width: 0;
+      }
+
+      .editorial-ticker b {
+        display: block;
+        font-family: var(--mono);
+        font-size: 6px;
+        letter-spacing: 0.08em;
+      }
+
+      .editorial-ticker span {
+        display: block;
+        margin-top: 2px;
+        overflow: hidden;
+        font-size: 7px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .editorial-list-body {
+        display: grid;
+        height: 219px;
+        padding: 9px 11px 9px;
+        grid-template-columns: 34px 1.05fr 0.95fr;
+        gap: 9px;
+      }
+
+      .editorial-index {
+        padding-right: 5px;
+        border-right: 1px solid #171717;
+        font-family: var(--mono);
+        font-size: 7px;
+        line-height: 2.05;
+      }
+
+      .editorial-index b {
+        display: block;
+        color: #a32b3e;
+      }
+
+      .editorial-lead {
+        min-width: 0;
+      }
+
+      .editorial-lead .tiny-label {
+        color: #8b2636;
+      }
+
+      .editorial-lead h3 {
+        margin: 3px 0 5px;
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: 0.95;
+      }
+
+      .editorial-lead .lead-image {
+        position: relative;
+        height: 111px;
+        overflow: hidden;
+      }
+
+      .editorial-lead img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        clip-path: polygon(0 0, 100% 0, 100% 82%, 91% 100%, 0 100%);
+      }
+
+      .minute-menu {
+        min-width: 0;
+        font-size: 7px;
+      }
+
+      .minute-menu > div {
+        display: grid;
+        min-height: 25px;
+        padding: 3px 0;
+        grid-template-columns: 1fr auto;
+        gap: 4px;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.28);
+      }
+
+      .minute-menu strong {
+        display: block;
+        font-size: 7.2px;
+      }
+
+      .minute-menu small {
+        color: #69645e;
+        font-size: 5.7px;
+      }
+
+      .minute-menu em {
+        color: #a32b3e;
+        font-style: normal;
+        font-weight: 800;
+      }
+
+      .editorial-community-body {
+        display: grid;
+        height: 219px;
+        padding: 9px 11px;
+        grid-template-columns: 1.14fr 0.86fr;
+        gap: 12px;
+      }
+
+      .digest-lead {
+        display: grid;
+        min-width: 0;
+        grid-template-columns: 115px minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .digest-lead img {
+        width: 115px;
+        height: 100%;
+        object-fit: cover;
+        clip-path: polygon(0 0, 100% 0, 100% 87%, 86% 100%, 0 100%);
+      }
+
+      .digest-lead-copy {
+        min-width: 0;
+      }
+
+      .digest-lead-copy .tiny-label {
+        color: #a32b3e;
+      }
+
+      .digest-lead-copy h3 {
+        margin: 4px 0 4px;
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: 0.94;
+      }
+
+      .digest-lead-copy p {
+        margin: 0;
+        color: #55504b;
+        font-size: 7px;
+        line-height: 1.55;
+      }
+
+      .digest-lead-copy .byline {
+        margin-top: 8px;
+        color: #171717;
+        font-family: var(--mono);
+        font-size: 6px;
+        font-weight: 800;
+      }
+
+      .digest-margin {
+        padding-left: 9px;
+        border-left: 3px double #171717;
+      }
+
+      .digest-margin h4 {
+        margin: 0 0 5px;
+        color: #8b2636;
+        font-family: var(--mono);
+        font-size: 7px;
+        letter-spacing: 0.08em;
+      }
+
+      .digest-item {
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.25);
+      }
+
+      .digest-item b {
+        display: block;
+        font-size: 7px;
+      }
+
+      .digest-item span {
+        display: block;
+        margin-top: 1px;
+        color: #65605b;
+        font-size: 6px;
+        line-height: 1.4;
+      }
+
+      .digest-quote {
+        margin-top: 6px;
+        color: #a32b3e;
+        font-size: 10px;
+        font-weight: 850;
+        line-height: 1.15;
+      }
+
+      /* C — Console / decision-led */
+      .console {
+        background-color: #11181d;
+        background-image:
+          linear-gradient(rgba(215, 255, 87, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(215, 255, 87, 0.035) 1px, transparent 1px);
+        background-size: 14px 14px;
+        color: #e5ece8;
+      }
+
+      .console .mini-nav {
+        border-bottom: 1px solid rgba(229, 236, 232, 0.13);
+        background: #0c1216;
+        color: #aebdb8;
+      }
+
+      .console .mini-nav b {
+        color: var(--signal);
+      }
+
+      .console .mini-nav em {
+        border: 1px solid rgba(215, 255, 87, 0.4);
+        color: var(--signal);
+      }
+
+      .console .cell-tag {
+        background: var(--signal);
+        color: #11181d;
+      }
+
+      .console-home-body {
+        display: grid;
+        height: 219px;
+        padding: 9px;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 7px;
+      }
+
+      .console-command {
+        display: flex;
+        padding: 9px;
+        flex-direction: column;
+        border: 1px solid rgba(215, 255, 87, 0.24);
+        background: rgba(15, 24, 29, 0.88);
+      }
+
+      .console-command .tiny-label {
+        color: var(--signal);
+      }
+
+      .console-command h3 {
+        margin: 4px 0 7px;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: 0.95;
+      }
+
+      .console-search {
+        display: flex;
+        min-height: 26px;
+        padding: 0 7px;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid rgba(229, 236, 232, 0.2);
+        background: #090e11;
+        color: #91a29c;
+        font-family: var(--mono);
+        font-size: 6px;
+      }
+
+      .console-search b {
+        color: var(--signal);
+      }
+
+      .query-builder {
+        display: grid;
+        margin-top: 7px;
+        grid-template-columns: 0.8fr 0.8fr 1.4fr;
+        gap: 4px;
+      }
+
+      .query-builder span {
+        padding: 4px 5px;
+        border: 1px solid rgba(229, 236, 232, 0.16);
+        font-size: 6px;
+      }
+
+      .query-result {
+        display: grid;
+        margin-top: auto;
+        padding: 7px;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 6px;
+        background: var(--signal);
+        color: #11181d;
+      }
+
+      .query-result strong {
+        display: block;
+        font-size: 8px;
+      }
+
+      .query-result small {
+        display: block;
+        font-size: 5.5px;
+      }
+
+      .query-result em {
+        font-family: var(--mono);
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 900;
+      }
+
+      .console-side {
+        display: grid;
+        min-width: 0;
+        grid-template-rows: auto 1fr;
+        gap: 6px;
+      }
+
+      .console-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+      }
+
+      .console-metrics div {
+        padding: 6px;
+        border: 1px solid rgba(229, 236, 232, 0.14);
+        background: rgba(12, 18, 22, 0.8);
+      }
+
+      .console-metrics b {
+        display: block;
+        color: var(--signal);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .console-metrics span {
+        color: #8fa19b;
+        font-size: 5.5px;
+      }
+
+      .console-ranking {
+        padding: 7px;
+        border: 1px solid rgba(229, 236, 232, 0.14);
+        background: rgba(12, 18, 22, 0.8);
+      }
+
+      .console-ranking > div {
+        display: grid;
+        padding: 4px 0;
+        grid-template-columns: 17px 1fr auto;
+        align-items: center;
+        gap: 4px;
+        border-bottom: 1px solid rgba(229, 236, 232, 0.1);
+        font-size: 6.5px;
+      }
+
+      .console-ranking b {
+        color: var(--amber);
+        font-family: var(--mono);
+      }
+
+      .console-ranking em {
+        color: var(--signal);
+        font-family: var(--mono);
+        font-style: normal;
+      }
+
+      .console-list-body {
+        display: grid;
+        height: 219px;
+        padding: 8px 9px 9px;
+        grid-template-columns: 72px 1fr;
+        gap: 7px;
+      }
+
+      .console-filters {
+        padding: 7px;
+        border: 1px solid rgba(229, 236, 232, 0.14);
+        background: rgba(12, 18, 22, 0.86);
+        font-size: 6px;
+      }
+
+      .console-filters b {
+        display: block;
+        margin: 5px 0 3px;
+        color: #91a39d;
+        font-family: var(--mono);
+        font-size: 5.5px;
+        text-transform: uppercase;
+      }
+
+      .console-filters span {
+        display: block;
+        margin-top: 2px;
+        padding: 2px 4px;
+        border: 1px solid rgba(229, 236, 232, 0.11);
+      }
+
+      .console-filters span.on {
+        border-color: rgba(215, 255, 87, 0.35);
+        color: var(--signal);
+      }
+
+      .console-table {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgba(229, 236, 232, 0.14);
+        background: rgba(12, 18, 22, 0.82);
+      }
+
+      .console-table-row {
+        display: grid;
+        min-height: 21px;
+        padding: 0 6px;
+        grid-template-columns: 1.45fr 0.75fr 0.55fr 0.55fr 0.45fr;
+        align-items: center;
+        gap: 4px;
+        border-bottom: 1px solid rgba(229, 236, 232, 0.09);
+        font-size: 6px;
+      }
+
+      .console-table-row.head {
+        min-height: 18px;
+        background: #1b272d;
+        color: #93a59e;
+        font-family: var(--mono);
+        font-size: 5px;
+        letter-spacing: 0.04em;
+      }
+
+      .console-table-row.active {
+        background: rgba(215, 255, 87, 0.12);
+        color: #fff;
+        box-shadow: inset 3px 0 0 var(--signal);
+      }
+
+      .console-table-row em {
+        color: var(--signal);
+        font-family: var(--mono);
+        font-style: normal;
+      }
+
+      .console-community-body {
+        display: grid;
+        height: 219px;
+        padding: 8px 9px 9px;
+        grid-template-columns: 70px 1fr 86px;
+        gap: 6px;
+      }
+
+      .console-channels,
+      .console-compose,
+      .console-stream {
+        min-width: 0;
+        border: 1px solid rgba(229, 236, 232, 0.14);
+        background: rgba(12, 18, 22, 0.85);
+      }
+
+      .console-channels {
+        padding: 7px;
+        font-size: 6px;
+      }
+
+      .console-channels b {
+        display: block;
+        margin: 5px 0 3px;
+        color: #91a39d;
+        font-family: var(--mono);
+        font-size: 5px;
+      }
+
+      .console-channels span {
+        display: flex;
+        padding: 3px 2px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .console-channels span.on {
+        color: var(--signal);
+      }
+
+      .console-channels i {
+        width: 5px;
+        height: 5px;
+        background: var(--signal);
+      }
+
+      .console-stream {
+        padding: 7px;
+      }
+
+      .console-stream-row {
+        display: grid;
+        padding: 5px 0;
+        grid-template-columns: 18px 1fr auto;
+        gap: 5px;
+        border-bottom: 1px solid rgba(229, 236, 232, 0.1);
+        font-size: 6px;
+      }
+
+      .console-stream-row .sq-avatar {
+        display: grid;
+        width: 17px;
+        height: 17px;
+        place-items: center;
+        background: #263840;
+        color: var(--signal);
+        font-family: var(--mono);
+        font-size: 6px;
+      }
+
+      .console-stream-row b {
+        color: #fff;
+      }
+
+      .console-stream-row small {
+        display: block;
+        margin-top: 1px;
+        color: #91a39d;
+        font-size: 5.5px;
+        line-height: 1.35;
+      }
+
+      .console-stream-row time {
+        color: #71847e;
+        font-family: var(--mono);
+        font-size: 5px;
+      }
+
+      .console-compose {
+        display: flex;
+        padding: 7px;
+        flex-direction: column;
+      }
+
+      .console-compose b {
+        color: var(--signal);
+        font-family: var(--mono);
+        font-size: 6px;
+      }
+
+      .console-compose .meal-box {
+        margin-top: 6px;
+        padding: 6px;
+        border: 1px solid rgba(215, 255, 87, 0.25);
+        background: rgba(215, 255, 87, 0.06);
+        font-size: 6px;
+        line-height: 1.5;
+      }
+
+      .console-compose .compose-button {
+        display: grid;
+        min-height: 26px;
+        margin-top: auto;
+        place-items: center;
+        border: 0;
+        background: var(--signal);
+        color: #11181d;
+        font-size: 6px;
+        font-weight: 850;
+      }
+
+      .comparison-note {
+        display: flex;
+        margin-top: 10px;
+        padding: 7px 12px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border: 1px solid rgba(23, 33, 43, 0.18);
+        background: rgba(245, 243, 237, 0.68);
+        color: #5b666c;
+        font-size: 8px;
+        line-height: 1.5;
+      }
+
+      .comparison-note strong {
+        color: #17212b;
+      }
+
+      .zoom-dialog {
+        width: min(1040px, calc(100vw - 24px));
+        max-width: none;
+        max-height: calc(100vh - 24px);
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(249, 245, 234, 0.2);
+        background: #101820;
+        color: #f9f5ea;
+        box-shadow: 0 28px 90px rgba(8, 13, 17, 0.48);
+      }
+
+      .zoom-dialog::backdrop {
+        background: rgba(8, 13, 17, 0.8);
+        backdrop-filter: blur(5px);
+      }
+
+      .zoom-head {
+        display: flex;
+        min-height: 58px;
+        padding: 10px 12px 10px 18px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 1px solid rgba(249, 245, 234, 0.16);
+        background:
+          linear-gradient(90deg, transparent 0 72%, rgba(163, 43, 62, 0.5) 72% 84%, transparent 84%),
+          #111a22;
+      }
+
+      .zoom-title {
+        min-width: 0;
+      }
+
+      .zoom-title span {
+        display: block;
+        color: #9db9c3;
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .zoom-title h2 {
+        margin: 2px 0 0;
+        overflow: hidden;
+        font-size: 16px;
+        font-weight: 850;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .zoom-tools {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .zoom-tools button {
+        min-width: 34px;
+        min-height: 34px;
+        padding: 0 9px;
+        border: 1px solid rgba(249, 245, 234, 0.28);
+        background: rgba(249, 245, 234, 0.06);
+        color: #f9f5ea;
+        font-size: 10px;
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      .zoom-tools button:hover,
+      .zoom-tools button:focus-visible {
+        border-color: var(--signal);
+        color: var(--signal);
+        outline: none;
+      }
+
+      .zoom-tools output {
+        min-width: 42px;
+        color: #c8d5d0;
+        font-family: var(--mono);
+        font-size: 9px;
+        text-align: center;
+      }
+
+      .zoom-close {
+        background: var(--signal) !important;
+        color: #11181d !important;
+      }
+
+      .zoom-viewport {
+        max-height: calc(100vh - 122px);
+        padding: 18px;
+        overflow: auto;
+        background:
+          linear-gradient(rgba(249, 245, 234, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(249, 245, 234, 0.035) 1px, transparent 1px),
+          #0b1116;
+        background-size: 20px 20px;
+      }
+
+      .zoom-stage {
+        position: relative;
+        margin: 0 auto;
+      }
+
+      .zoom-stage .detail-view {
+        width: var(--detail-width, 436px) !important;
+        height: 244px !important;
+        transform-origin: top left;
+        box-shadow: none;
+        cursor: default;
+        transition: none;
+      }
+
+      .zoom-stage .detail-view:hover {
+        box-shadow: none;
+        transform: none;
+      }
+
+      .zoom-stage .detail-view::after {
+        display: none;
+      }
+
+      .zoom-caption {
+        padding: 10px 18px 12px;
+        border-top: 1px solid rgba(249, 245, 234, 0.12);
+        color: #a9bab5;
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding: 10px;
+        }
+
+        .topbar {
+          min-height: 0;
+          padding: 11px 12px 10px;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: 10px;
+          clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+        }
+
+        .topbar::after {
+          width: 100px;
+          opacity: 0.65;
+        }
+
+        .brief-mark {
+          width: 34px;
+          height: 38px;
+          font-size: 18px;
+        }
+
+        .brief-copy h1 {
+          font-size: 20px;
+        }
+
+        .brief-copy span {
+          font-size: 7px;
+        }
+
+        .top-controls {
+          grid-column: 1 / -1;
+          padding-right: 0;
+          gap: 4px;
+          flex-wrap: nowrap;
+        }
+
+        .top-controls button {
+          min-height: 40px;
+          padding: 0 10px;
+          flex: 1 1 auto;
+          font-size: 11px;
+        }
+
+        .board-scroll {
+          margin-top: 10px;
+          overflow-x: visible;
+        }
+
+        .comparison-board {
+          display: grid;
+          min-width: 0;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: none;
+          gap: 10px;
+        }
+
+        .corner-label,
+        .direction-head {
+          display: none;
+        }
+
+        .row-label {
+          min-height: 42px;
+          padding: 0 13px;
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 12px;
+          text-align: left;
+        }
+
+        .row-label::before {
+          background: repeating-linear-gradient(
+            90deg,
+            transparent 0 8px,
+            rgba(255, 255, 255, 0.045) 8px 9px
+          );
+        }
+
+        .row-label strong {
+          font-size: 18px;
+        }
+
+        .row-label span {
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          writing-mode: horizontal-tb;
+        }
+
+        .row-label small {
+          margin-left: auto;
+          font-size: 7px;
+        }
+
+        .mockup {
+          width: 100%;
+          height: 244px;
+        }
+
+        .mockup::after {
+          position: absolute;
+          z-index: 12;
+          top: 0;
+          left: 0;
+          display: grid;
+          width: 29px;
+          height: 25px;
+          place-items: center;
+          content: attr(data-dir);
+          font-family: var(--mono);
+          font-size: 11px;
+          font-weight: 900;
+        }
+
+        .mockup[data-dir="A"]::after {
+          background: #0c3e52;
+          color: #fff;
+        }
+
+        .mockup[data-dir="B"]::after {
+          background: var(--red);
+          color: #fff;
+        }
+
+        .mockup[data-dir="C"]::after {
+          background: var(--signal);
+          color: #11181d;
+        }
+
+        .mockup .mini-nav {
+          padding-left: 36px;
+        }
+
+        .comparison-board[data-view="home"] .mockup:not([data-page="home"]),
+        .comparison-board[data-view="list"] .mockup:not([data-page="list"]),
+        .comparison-board[data-view="community"] .mockup:not([data-page="community"]),
+        .comparison-board[data-view="home"] .row-label:not([data-row="home"]),
+        .comparison-board[data-view="list"] .row-label:not([data-row="list"]),
+        .comparison-board[data-view="community"] .row-label:not([data-row="community"]) {
+          display: none;
+        }
+
+        .comparison-note {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 4px;
+          font-size: 9px;
+        }
+
+        .comparison-note span:last-child {
+          display: none;
+        }
+
+        .zoom-head {
+          padding: 8px;
+        }
+
+        .zoom-title {
+          max-width: 38vw;
+        }
+
+        .zoom-title h2 {
+          font-size: 12px;
+        }
+
+        .zoom-tools button {
+          min-width: 38px;
+          min-height: 38px;
+          padding: 0 7px;
+        }
+
+        .zoom-tools output {
+          min-width: 32px;
+        }
+
+        .zoom-tools .zoom-reset {
+          display: none;
+        }
+
+        .zoom-viewport {
+          max-height: calc(100vh - 156px);
+          padding: 10px;
+        }
+
+        .zoom-caption {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      @media print {
+        @page {
+          size: landscape;
+          margin: 8mm;
+        }
+
+        body {
+          background: white;
+        }
+
+        .page {
+          width: 100%;
+          padding: 0;
+        }
+
+        .top-controls {
+          display: none;
+        }
+
+        .mockup,
+        .comparison-board {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <span class="brief-mark" aria-hidden="true">燕</span>
+        <div class="brief-copy">
+          <span>YANSHIXIANG / LAYOUT ATLAS / 2026.12</span>
+          <h1>9 个骨架，不是 9 套换色</h1>
+        </div>
+        <div class="top-controls" role="group" aria-label="筛选对比页面">
+          <button type="button" data-view="all" aria-pressed="true">全部 9</button>
+          <button type="button" data-view="home" aria-pressed="false">首页</button>
+          <button type="button" data-view="list" aria-pressed="false">食堂列表</button>
+          <button type="button" data-view="community" aria-pressed="false">社区</button>
+        </div>
+      </header>
+
+      <div class="board-scroll">
+        <main class="comparison-board" data-view="all" aria-label="首页、食堂列表页、社区页的九种布局骨架对比">
+          <div class="corner-label">页面<br />方向</div>
+          <header class="direction-head direction-head--a">
+            <b>A</b>
+            <div>
+              <h2>地图导览 · Atlas</h2>
+              <p>空间先行：让食堂位置、路线和现场状态成为主角</p>
+            </div>
+          </header>
+          <header class="direction-head direction-head--b">
+            <b>B</b>
+            <div>
+              <h2>编辑食单 · Editorial</h2>
+              <p>叙事先行：用大标题、主图和版面节奏组织选择</p>
+            </div>
+          </header>
+          <header class="direction-head direction-head--c">
+            <b>C</b>
+            <div>
+              <h2>决策台账 · Console</h2>
+              <p>比较先行：高密度矩阵、实时状态和控制条</p>
+            </div>
+          </header>
+
+          <div class="row-label" data-row="home">
+            <strong>01</strong>
+            <span>首页</span>
+            <small>HOME</small>
+          </div>
+
+          <article class="mockup atlas map-home" data-page="home" data-dir="A" aria-label="首页方向 A，地图导览型">
+            <div class="mini-nav"><b>燕食乡</b><span>地图</span><span>今日</span><span>社区</span><em>搜索</em></div>
+            <svg class="old-map" viewBox="0 0 430 219" role="presentation">
+              <path d="M0 45C55 30 92 64 140 56S225 11 292 35s82 65 138 56v128H0Z" fill="#c6d9d1" opacity=".42" />
+              <path d="M-10 95C72 61 105 126 181 96s101-68 171-34 79 65 98 58" fill="none" stroke="#75b3c1" stroke-width="18" opacity=".28" />
+              <path d="M-5 105C76 71 103 136 178 107s104-72 175-39 78 72 95 65" fill="none" stroke="#2d8299" stroke-width="1.2" />
+              <path d="M25 0 68 219M120 0l18 219M235 0l-24 219M355 0l-18 219M0 160c125-33 267 35 430-10M0 66c128 24 257-31 430 14" fill="none" stroke="#4e8592" stroke-width=".8" opacity=".5" />
+              <path d="M327 65h22l8 26h-38zM316 101h54v76h-54zM323 177h40l7 18h-54z" fill="#d7e4df" stroke="#1b657b" stroke-width="1" />
+              <path d="M338 72v23M338 108v55M327 128h40" stroke="#1b657b" stroke-width=".7" />
+              <g fill="#a32b3e">
+                <circle cx="58" cy="56" r="5" /><circle cx="174" cy="43" r="6" /><circle cx="283" cy="55" r="7" /><circle cx="362" cy="91" r="6" />
+                <circle cx="287" cy="125" r="6" /><circle cx="211" cy="137" r="5" /><circle cx="143" cy="99" r="5" /><circle cx="86" cy="158" r="4" />
+              </g>
+              <g class="map-pending" font-size="5" text-anchor="middle">
+                <circle cx="246" cy="176" r="5" /><circle cx="337" cy="168" r="5" />
+                <text x="246" y="178">勺</text><text x="337" y="170">松</text>
+              </g>
+              <g fill="#fff" font-size="5.5" text-anchor="middle">
+                <text x="58" y="58">畅</text><text x="174" y="45">农</text><text x="283" y="57">艺</text><text x="362" y="93">五</text>
+                <text x="287" y="127">家</text><text x="211" y="139">南</text><text x="143" y="101">一</text><text x="86" y="160">佟</text>
+              </g>
+              <g class="map-pin-label">
+                <text x="40" y="73">畅春园 · 4</text><text x="155" y="34">农园 · 10</text><text x="258" y="44">艺园 · 13</text><text x="345" y="108">学五 · 12</text>
+                <text x="255" y="143">家园 · 8</text><text x="177" y="153">燕南 · 6</text><text x="121" y="115">学一 · 2</text><text x="55" y="174">佟园 · 1</text>
+                <text x="224" y="194">勺园 · 待补</text><text x="302" y="186">松林 · 待补</text>
+              </g>
+              <text x="404" y="204" font-size="5.5" fill="#52727d" text-anchor="end">示意布局 · 不按比例</text>
+            </svg>
+            <div class="home-a-copy">
+              <span class="tiny-label">Campus food atlas</span>
+              <h3>今天去哪吃</h3>
+              <p>先看食堂在哪、几点供餐，再决定走哪条路。</p>
+              <div class="atlas-search"><span>搜菜名 / 食堂 / 口味...</span><b>ENTER</b></div>
+            </div>
+            <div class="atlas-route"><b>A1</b><span>畅春园 → 一层 → 海南鸡饭窗口 · ¥15</span></div>
+            <span class="cell-tag">A1 · MAP + MEAL SHORTCUT</span>
+          </article>
+
+          <article class="mockup editorial" data-page="home" data-dir="B" aria-label="首页方向 B，编辑食单型">
+            <div class="mini-nav"><b>燕食乡日报</b><span>今日食单</span><span>食堂</span><span>食客手记</span><em>12.15</em></div>
+            <div class="editorial-home-body">
+              <section class="editorial-headline">
+                <span class="tiny-label">Vol. 1898 / Daily Issue</span>
+                <h3>今天<span>去哪吃</span></h3>
+                <p>把燕园的晨午晚三餐排成一张可以读的食单。</p>
+              </section>
+              <section class="editorial-feature">
+                <div class="editorial-feature-copy">
+                  <b>01 / 今日主菜</b>
+                  <h4>半只鸡米线</h4>
+                  <p>家园食堂二层 · 闽南风味窗口。清汤、鸡肉与米线组成今天的稳妥答案。</p>
+                  <strong>¥18</strong>
+                </div>
+                <img src="assets/dishes/D005-card.webp" alt="半只鸡米线" />
+              </section>
+              <div class="editorial-ticker">
+                <div><b>今日推荐 / 4 道</b><span>水煮牛柳盖饭 · 半只鸡米线 · 黑椒牛肉烩意面 · 香菇肉酱拌饭</span></div>
+                <div><b>食堂速览 / 8 + 2</b><span>8 个有菜单 · 2 个整理中</span></div>
+                <div><b>食客手记 / 社区</b><span>“热汤是冬天最稳的选择。”</span></div>
+              </div>
+            </div>
+            <span class="cell-tag">B1 · MASTHEAD + LEAD STORY</span>
+          </article>
+
+          <article class="mockup console" data-page="home" data-dir="C" aria-label="首页方向 C，决策台账型">
+            <div class="mini-nav"><b>YSX://DECIDE</b><span>餐次·午餐</span><span>预算≤¥20</span><em>记录日 11.20</em></div>
+            <div class="console-home-body">
+              <section class="console-command">
+                <span class="tiny-label">Decision prompt / 3 inputs</span>
+                <h3>今天去哪吃</h3>
+                <div class="console-search"><span>输入菜名、食堂或口味</span><b>⌘K</b></div>
+                <div class="query-builder"><span>校区 / 燕园</span><span>餐次 / 午餐</span><span>偏好 / 咸鲜 · 热食</span></div>
+                <div class="query-result">
+                  <div><strong>海南鸡饭 · 畅春园食堂</strong><small>一层 · 11:00–19:00 · 以现场公示为准</small></div>
+                  <em>¥15</em>
+                </div>
+              </section>
+              <aside class="console-side">
+                <div class="console-metrics"><div><b>56</b><span>菜品</span></div><div><b>8</b><span>有菜单</span></div><div><b>2</b><span>整理中</span></div></div>
+                <div class="console-ranking">
+                  <div><b>01</b><span>水煮牛柳盖饭</span><em>4.78</em></div>
+                  <div><b>02</b><span>半只鸡米线</span><em>4.77</em></div>
+                  <div><b>03</b><span>黑椒牛肉烩意面</span><em>4.76</em></div>
+                  <div><b>04</b><span>香菇肉酱拌饭</span><em>4.75</em></div>
+                </div>
+              </aside>
+            </div>
+            <span class="cell-tag">C1 · COMMAND BAR + COMPARE GRID</span>
+          </article>
+
+          <div class="row-label" data-row="list">
+            <strong>02</strong>
+            <span>食堂列表</span>
+            <small>MENU</small>
+          </div>
+
+          <article class="mockup atlas community-a" data-page="list" data-dir="A" aria-label="食堂列表方向 A，地图详情型">
+            <div class="mini-nav"><b>食堂列表</b><span>8 个有菜单</span><span>2 个整理中</span><em>回到首页</em></div>
+            <svg class="old-map" viewBox="0 0 430 219" role="presentation">
+              <path d="M-10 75C70 44 105 108 180 79s110-62 178-26 74 61 98 52" fill="none" stroke="#75b3c1" stroke-width="20" opacity=".26" />
+              <path d="M-10 86C72 55 107 119 181 91s109-65 177-31 76 62 96 55" fill="none" stroke="#2d8299" stroke-width="1.1" />
+              <path d="M22 0 63 219M133 0l13 219M255 0l-20 219M372 0l-11 219M0 173c118-26 288 26 430-13" fill="none" stroke="#4e8592" stroke-width=".8" opacity=".48" />
+              <path d="M327 65h22l8 26h-38zM316 101h54v76h-54zM323 177h40l7 18h-54zM-2 150h20l8 19H-10z" fill="#d7e4df" stroke="#1b657b" />
+              <g fill="#a32b3e">
+                <circle cx="58" cy="56" r="5" /><circle cx="174" cy="43" r="6" /><circle cx="283" cy="55" r="7" /><circle cx="362" cy="91" r="6" />
+                <circle cx="287" cy="125" r="8" /><circle cx="211" cy="137" r="5" /><circle cx="143" cy="99" r="5" /><circle cx="86" cy="158" r="4" />
+              </g>
+              <circle cx="287" cy="125" r="19" fill="none" stroke="#a32b3e" stroke-width="1.5" stroke-dasharray="3 3" />
+              <g class="map-pending" font-size="5" text-anchor="middle">
+                <circle cx="246" cy="176" r="5" /><circle cx="337" cy="168" r="5" />
+                <text x="246" y="178">勺</text><text x="337" y="170">松</text>
+              </g>
+              <g fill="#fff" font-size="5.5" text-anchor="middle">
+                <text x="58" y="58">畅</text><text x="174" y="45">农</text><text x="283" y="57">艺</text><text x="362" y="93">五</text>
+                <text x="287" y="127">家</text><text x="211" y="139">南</text><text x="143" y="101">一</text><text x="86" y="160">佟</text>
+              </g>
+              <g class="map-pin-label">
+                <text x="40" y="73">畅春园 · 4</text><text x="155" y="34">农园 · 10</text><text x="258" y="44">艺园 · 13</text><text x="345" y="108">学五 · 12</text>
+                <text x="255" y="147">家园 · 8</text><text x="177" y="153">燕南 · 6</text><text x="121" y="115">学一 · 2</text><text x="55" y="174">佟园 · 1</text>
+                <text x="224" y="194">勺园 · 待补</text><text x="302" y="186">松林 · 待补</text>
+              </g>
+              <text x="404" y="204" font-size="5.5" fill="#52727d" text-anchor="end">示意布局 · 不按比例</text>
+            </svg>
+            <aside class="list-a-rail">
+              <span class="tiny-label">Map explorer / 已选地点</span>
+              <h3>家园食堂</h3>
+              <div class="atlas-search"><span>按窗口、口味、价格</span><b>8 道</b></div>
+              <div class="mini-filter-row"><span>全部</span><span>一层</span><span>二层</span><span>咸鲜</span></div>
+              <div class="menu-picked"><b>8 道菜单</b><span>按评分 ↓</span></div>
+              <div class="dish-mini-grid" aria-label="家园食堂八道菜">
+                <div><span>半只鸡米线</span><em>¥18</em></div>
+                <div><span>脆皮五花肉拌饭</span><em>¥16</em></div>
+                <div><span>烤五花肉拌饭</span><em>¥16</em></div>
+                <div><span>红烧牛排饭</span><em>¥20</em></div>
+                <div><span>肉蛋堡</span><em>¥5</em></div>
+                <div><span>滑蛋叉烧饭</span><em>¥12</em></div>
+                <div><span>杂菌拌饭</span><em>¥15</em></div>
+                <div><span>广式云吞面</span><em>¥13</em></div>
+              </div>
+            </aside>
+            <span class="cell-tag">A2 · MAP + INSPECTOR RAIL</span>
+          </article>
+
+          <article class="mockup editorial" data-page="list" data-dir="B" aria-label="食堂列表方向 B，菜单报刊型">
+            <div class="mini-nav"><b>今日菜单</b><span>家园食堂 / 8 道</span><span>按评分 ↓</span><em>No. 02</em></div>
+            <div class="editorial-list-body">
+              <div class="editorial-index"><b>01</b><br />02<br />03<br />04<br />05<br />06<br />07<br />08</div>
+              <section class="editorial-lead">
+                <span class="tiny-label">Top 01 / 综合 4.77</span>
+                <h3>半只鸡<br />米线</h3>
+                <div class="lead-image"><img src="assets/dishes/D005-card.webp" alt="半只鸡米线" /></div>
+              </section>
+              <section class="minute-menu">
+                <div><span><strong>脆皮五花肉拌饭</strong><small>广东风味 · 咸香 · 4.64</small></span><em>¥16</em></div>
+                <div><span><strong>烤五花肉拌饭</strong><small>日韩风味 · 咸鲜 · 4.51</small></span><em>¥16</em></div>
+                <div><span><strong>红烧牛排饭</strong><small>闽南风味 · 酱香 · 4.38</small></span><em>¥20</em></div>
+                <div><span><strong>肉蛋堡</strong><small>一层 · 咸香 · 4.36</small></span><em>¥5 / 个</em></div>
+                <div><span><strong>滑蛋叉烧饭</strong><small>广东风味 · 咸甜 · 4.25</small></span><em>¥12</em></div>
+                <div><span><strong>杂菌拌饭</strong><small>日韩风味 · 清淡 · 4.23</small></span><em>¥15</em></div>
+                <div><span><strong>广式云吞面</strong><small>广东风味 · 咸鲜 · 4.12</small></span><em>¥13</em></div>
+              </section>
+            </div>
+            <span class="cell-tag">B2 · FEATURE SPREAD + INDEX COLUMN</span>
+          </article>
+
+          <article class="mockup console" data-page="list" data-dir="C" aria-label="食堂列表方向 C，数据台账型">
+            <div class="mini-nav"><b>MENU://COMPARE</b><span>家园食堂</span><span>8 RESULTS</span><em>SORT / SCORE ↓</em></div>
+            <div class="console-list-body">
+              <aside class="console-filters">
+                <b>Floor</b><span class="on">全部</span><span>一层</span><span>二层</span>
+                <b>Taste</b><span class="on">全部</span><span>咸鲜</span><span>咸香</span><span>酱香</span><span>咸甜</span><span>清淡</span>
+                <b>Price</b><span>≤ ¥15</span><span>≤ ¥20</span>
+              </aside>
+              <section class="console-table" aria-label="菜品对比表">
+                <div class="console-table-row head"><span>菜品</span><span>窗口</span><span>口味</span><span>价格</span><span>评分</span></div>
+                <div class="console-table-row active"><span>半只鸡米线</span><span>闽南风味</span><span>咸鲜</span><span>¥18</span><em>4.77</em></div>
+                <div class="console-table-row"><span>脆皮五花肉拌饭</span><span>广东风味</span><span>咸香</span><span>¥16</span><em>4.64</em></div>
+                <div class="console-table-row"><span>烤五花肉拌饭</span><span>日韩风味</span><span>咸鲜</span><span>¥16</span><em>4.51</em></div>
+                <div class="console-table-row"><span>红烧牛排饭</span><span>闽南风味</span><span>酱香</span><span>¥20</span><em>4.38</em></div>
+                <div class="console-table-row"><span>肉蛋堡</span><span>冷荤与汤粥间</span><span>咸香</span><span>¥5</span><em>4.36</em></div>
+                <div class="console-table-row"><span>滑蛋叉烧饭</span><span>广东风味</span><span>咸甜</span><span>¥12</span><em>4.25</em></div>
+                <div class="console-table-row"><span>杂菌拌饭</span><span>日韩风味</span><span>清淡</span><span>¥15</span><em>4.23</em></div>
+                <div class="console-table-row"><span>广式云吞面</span><span>广东风味</span><span>咸鲜</span><span>¥13</span><em>4.12</em></div>
+              </section>
+            </div>
+            <span class="cell-tag">C2 · FILTER RAIL + DENSE TABLE</span>
+          </article>
+
+          <div class="row-label" data-row="community">
+            <strong>03</strong>
+            <span>社区</span>
+            <small>SOCIAL</small>
+          </div>
+
+          <article class="mockup atlas community-a" data-page="community" data-dir="A" aria-label="社区方向 A，校园动态地图型">
+            <div class="mini-nav"><b>社区地图</b><span>动态</span><span>约饭</span><span>关注</span><em>发布</em></div>
+            <svg class="old-map" viewBox="0 0 430 219" role="presentation">
+              <path d="M0 46C58 29 93 64 143 54S224 11 292 34s83 63 138 54v131H0Z" fill="#c6d9d1" opacity=".42" />
+              <path d="M-8 100C72 65 107 130 181 100s102-69 172-34 79 63 96 58" fill="none" stroke="#75b3c1" stroke-width="19" opacity=".28" />
+              <path d="M-8 111C74 77 106 140 180 112s105-72 174-39 78 70 95 64" fill="none" stroke="#2d8299" stroke-width="1.1" />
+              <path d="M25 0 66 219M132 0l14 219M253 0l-20 219M370 0l-12 219M0 166c125-33 271 33 430-11" fill="none" stroke="#4e8592" stroke-width=".8" opacity=".46" />
+              <g>
+                <circle cx="61" cy="73" r="10" fill="#a32b3e" /><text x="61" y="75" fill="#fff" font-size="7" text-anchor="middle">未</text>
+                <circle cx="177" cy="143" r="10" fill="#155f7c" /><text x="177" y="145" fill="#fff" font-size="7" text-anchor="middle">南</text>
+                <circle cx="246" cy="67" r="10" fill="#bc8b4a" /><text x="246" y="69" fill="#fff" font-size="7" text-anchor="middle">食</text>
+                <circle cx="352" cy="143" r="10" fill="#315c50" /><text x="352" y="145" fill="#fff" font-size="7" text-anchor="middle">燕</text>
+                <circle cx="93" cy="174" r="9" fill="#244f8b" /><text x="93" y="176" fill="#fff" font-size="6" text-anchor="middle">热</text>
+              </g>
+              <g fill="none" stroke="#a32b3e" stroke-width="1" stroke-dasharray="3 3">
+                <path d="M61 73C106 32 175 40 246 67" /><path d="M177 143c61-7 114-2 175 0" />
+              </g>
+              <g class="map-pin-label">
+                <text x="42" y="93">海南鸡饭 · 4.5</text><text x="148" y="162">披萨约饭 · 1/2</text>
+                <text x="221" y="86">热汤召集 · 1/3</text><text x="328" y="161">卤鹅胗 · 4.2</text>
+              </g>
+              <text x="270" y="204" font-size="5.5" fill="#52727d" text-anchor="end">示意布局 · 不按比例</text>
+            </svg>
+            <div class="community-a-feed">
+              <div><span class="tiny-label">刚刚 / 农园二层</span><b>今晚 17:40 一起喝热汤，还差 2 人</b><span>未名湖边的饭搭子 · 已举手 1</span></div>
+              <div><span class="tiny-label">8 分钟前 / 畅春园一层</span><b>海南鸡饭：分量稳，酱汁可以少一点</b><span>🤤 18 · 🌱 9 · 评论 3</span></div>
+              <div><span class="tiny-label">42 分钟前 / 学五一层</span><b>明天中午拼九寸披萨，还差 1 位</b><span>南门走读生 · 举手加入</span></div>
+            </div>
+            <span class="cell-tag">A3 · GEOTAGGED SOCIAL PINS</span>
+          </article>
+
+          <article class="mockup editorial" data-page="community" data-dir="B" aria-label="社区方向 B，食客副刊型">
+            <div class="mini-nav"><b>燕园食客</b><span>社区副刊</span><span>本周议题</span><span>约饭启事</span><em>Vol. 03</em></div>
+            <div class="editorial-community-body">
+              <section class="digest-lead">
+                <img src="assets/dishes/D051-card.webp" alt="水煮牛柳盖饭" />
+                <div class="digest-lead-copy">
+                  <span class="tiny-label">封面食评 / 艺园食堂</span>
+                  <h3>红汤很下饭，<br />但最好配杯水</h3>
+                  <p>水煮牛柳盖饭的辣度比想象中直接，牛柳很嫩。偏咸，但性价比高，适合午餐。</p>
+                  <div class="byline">今天也不想起名 · 4.0 ★ · 3 条回应</div>
+                </div>
+              </section>
+              <aside class="digest-margin">
+                <h4>EDITOR'S MARGIN / 本周食客议题</h4>
+                <div class="digest-item"><b>甜口豆腐脑到底能不能存在？</b><span>22 人参与 · 正在讨论</span></div>
+                <div class="digest-item"><b>冬天最稳的一碗热汤</b><span>农园木瓜鸡汤 vs 荔枝排骨汤</span></div>
+                <div class="digest-item"><b>约饭启事：今晚 17:40</b><span>农园二层 · 还差 2 人</span></div>
+                <div class="digest-quote">“不是攻略，<br />是同桌人的一句实话。”</div>
+              </aside>
+            </div>
+            <span class="cell-tag">B3 · LEAD ESSAY + MARGINALIA</span>
+          </article>
+
+          <article class="mockup console" data-page="community" data-dir="C" aria-label="社区方向 C，讨论室型">
+            <div class="mini-nav"><b>ROOM://社区</b><span>关注流</span><span>约饭</span><span>消息 3</span><em>记录日 11.20</em></div>
+            <div class="console-community-body">
+              <aside class="console-channels">
+                <b>CHANNELS</b>
+                <span class="on">全部动态 <i></i></span><span>我关注的人</span><span>约饭召集</span><span>本周热榜</span>
+                <b>TASTE</b><span>咸鲜</span><span>香辣</span><span>分量足</span>
+              </aside>
+              <section class="console-stream">
+                <div class="console-stream-row"><span class="sq-avatar">未</span><div><b>未名湖边的饭搭子</b><small>今晚 17:40 农园喝热汤，还差 2 人。<span style="color:var(--signal)"> 举手加入</span></small></div><time>48m</time></div>
+                <div class="console-stream-row"><span class="sq-avatar">南</span><div><b>南门走读生</b><small>广式云吞面汤清、云吞大，晚饭很舒服。</small></div><time>5h</time></div>
+                <div class="console-stream-row"><span class="sq-avatar">食</span><div><b>食堂观察员</b><small>翘脚牛肉清汤不油，牛肉片给得很足。</small></div><time>2d</time></div>
+                <div class="console-stream-row"><span class="sq-avatar">燕</span><div><b>燕南熟客</b><small>卤鹅胗偏咸，按两称重，先少拿再添。</small></div><time>昨天</time></div>
+              </section>
+              <aside class="console-compose">
+                <b>QUICK POST</b>
+                <div class="meal-box"><strong>发起约饭</strong><br />农园食堂 · 今天 17:40<br />还差 2 人</div>
+                <span class="compose-button">发布到社区</span>
+              </aside>
+            </div>
+            <span class="cell-tag">C3 · CHANNELS + STREAM + COMPOSER</span>
+          </article>
+        </main>
+      </div>
+
+      <footer class="comparison-note">
+        <span><strong>阅读方式：</strong>A 用空间组织信息，B 用编辑节奏组织信息，C 用比较与控制组织信息。三列共用同一份菜品、价格、评分与社区数据，画面均为静态方案稿。</span>
+        <span>离线单文件 · 1440px 九宫格 · 点击放大</span>
+      </footer>
+    </div>
+
+    <dialog class="zoom-dialog" id="zoom-dialog" aria-labelledby="zoom-title">
+      <header class="zoom-head">
+        <div class="zoom-title">
+          <span>LAYOUT DETAIL / 单屏放大</span>
+          <h2 id="zoom-title">方案预览</h2>
+        </div>
+        <div class="zoom-tools" role="group" aria-label="调整放大比例">
+          <button type="button" data-zoom="out" aria-label="缩小">−</button>
+          <output data-zoom-level aria-live="polite">100%</output>
+          <button type="button" data-zoom="in" aria-label="放大">＋</button>
+          <button type="button" class="zoom-reset" data-zoom="reset">适应窗口</button>
+          <button type="button" class="zoom-close" data-zoom="close">关闭</button>
+        </div>
+      </header>
+      <div class="zoom-viewport" tabindex="0" aria-label="放大的方案画布，可滚动查看">
+        <div class="zoom-stage"></div>
+      </div>
+      <div class="zoom-caption">点击原画布可放大查看；使用“＋ / −”调整比例，关闭后焦点会回到原方案。</div>
+    </dialog>
+
+    <script>
+      (() => {
+        const board = document.querySelector(".comparison-board");
+        const buttons = [...document.querySelectorAll("[data-view]")].filter(
+          (item) => item.tagName === "BUTTON",
+        );
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const view = button.dataset.view;
+            board.dataset.view = view;
+            buttons.forEach((item) => {
+              item.setAttribute("aria-pressed", String(item === button));
+            });
+          });
+        });
+
+        const dialog = document.getElementById("zoom-dialog");
+        const stage = dialog.querySelector(".zoom-stage");
+        const viewport = dialog.querySelector(".zoom-viewport");
+        const title = document.getElementById("zoom-title");
+        const level = dialog.querySelector("[data-zoom-level]");
+        let activeMockup = null;
+        let detailView = null;
+        let baseWidth = 436;
+        let scale = 1;
+        let fitScale = 1;
+
+        function updateScale(next, preserveCenter = false) {
+          const oldWidth = stage.scrollWidth || 1;
+          const oldHeight = stage.scrollHeight || 1;
+          const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
+          const centerY = viewport.scrollTop + viewport.clientHeight / 2;
+          scale = Math.max(0.7, Math.min(3.4, next));
+          detailView.style.transform = `scale(${scale})`;
+          stage.style.width = `${baseWidth * scale}px`;
+          stage.style.height = `${244 * scale}px`;
+          level.textContent = `${Math.round(scale * 100)}%`;
+          if (preserveCenter) {
+            viewport.scrollLeft = (centerX / oldWidth) * stage.scrollWidth - viewport.clientWidth / 2;
+            viewport.scrollTop = (centerY / oldHeight) * stage.scrollHeight - viewport.clientHeight / 2;
+          }
+        }
+
+        function fitDetail() {
+          if (!detailView || !dialog.open) return;
+          const availableWidth = Math.max(280, viewport.clientWidth - 20);
+          const availableHeight = Math.max(200, viewport.clientHeight - 20);
+          fitScale = Math.min(availableWidth / baseWidth, availableHeight / 244, 2.8);
+          updateScale(fitScale);
+          viewport.scrollTo(0, 0);
+        }
+
+        function openDetail(mockup) {
+          activeMockup = mockup;
+          const rect = mockup.getBoundingClientRect();
+          baseWidth = Math.round(Math.max(358, Math.min(436, rect.width)));
+          detailView = mockup.cloneNode(true);
+          detailView.removeAttribute("tabindex");
+          detailView.removeAttribute("role");
+          detailView.removeAttribute("aria-haspopup");
+          detailView.classList.add("detail-view");
+          detailView.setAttribute("aria-hidden", "true");
+          detailView.style.setProperty("--detail-width", `${baseWidth}px`);
+          stage.replaceChildren(detailView);
+          title.textContent = mockup.getAttribute("aria-label") || "方案预览";
+          if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute("open", "");
+          }
+          document.documentElement.style.overflow = "hidden";
+          requestAnimationFrame(fitDetail);
+        }
+
+        function closeDetail() {
+          if (!dialog.open) return;
+          if (typeof dialog.close === "function") {
+            dialog.close();
+          } else {
+            dialog.removeAttribute("open");
+          }
+        }
+
+        document.querySelectorAll(".mockup").forEach((mockup) => {
+          mockup.tabIndex = 0;
+          mockup.setAttribute("role", "button");
+          mockup.setAttribute("aria-haspopup", "dialog");
+          mockup.addEventListener("click", () => openDetail(mockup));
+          mockup.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openDetail(mockup);
+            }
+          });
+        });
+
+        dialog.addEventListener("click", (event) => {
+          const action = event.target.closest("[data-zoom]")?.dataset.zoom;
+          if (action === "in") updateScale(scale * 1.3, true);
+          if (action === "out") updateScale(scale / 1.3, true);
+          if (action === "reset") fitDetail();
+          if (action === "close") closeDetail();
+          if (event.target === dialog) closeDetail();
+        });
+
+        dialog.addEventListener("close", () => {
+          document.documentElement.style.overflow = "";
+          detailView = null;
+          if (activeMockup) activeMockup.focus();
+        });
+
+        window.addEventListener("resize", () => {
+          if (dialog.open) fitDetail();
+        });
+      })();
+    </script>
+  </body>
+</html>

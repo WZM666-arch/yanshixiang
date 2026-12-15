@@ -1,0 +1,605 @@
+{
+  "startedAt": "2026-12-15T11:28:37.938Z",
+  "pages": [
+    {
+      "name": "home-desktop",
+      "pass": true,
+      "title": "燕食乡｜今天去哪吃",
+      "h1": "今天去哪吃",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 1346,
+      "cafeteriaCards": 10,
+      "dishCards": 0,
+      "homeRecommendations": 4,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "search-desktop",
+      "pass": true,
+      "title": "搜索“海南鸡饭”｜燕食乡",
+      "h1": "搜索结果",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 366,
+      "cafeteriaCards": 0,
+      "dishCards": 1,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "menu-desktop",
+      "pass": true,
+      "title": "家园食堂｜燕食乡",
+      "h1": "家园食堂",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 522,
+      "cafeteriaCards": 0,
+      "dishCards": 8,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "recommendations-desktop",
+      "pass": true,
+      "title": "今日推荐｜燕食乡",
+      "h1": "今日推荐",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 1363,
+      "cafeteriaCards": 0,
+      "dishCards": 18,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "dish-desktop",
+      "pass": true,
+      "title": "海南鸡饭｜燕食乡",
+      "h1": "海南鸡饭",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 764,
+      "cafeteriaCards": 0,
+      "dishCards": 3,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "activity-desktop",
+      "pass": true,
+      "title": "一碗热汤，照见燕园冬日｜燕食乡",
+      "h1": "一碗热汤，照见燕园冬日",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 480,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "community-desktop",
+      "pass": true,
+      "title": "社区｜燕食乡",
+      "h1": "社区",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 2062,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "profile-desktop",
+      "pass": true,
+      "title": "我的｜燕食乡",
+      "h1": "我的",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 1226,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "contribute-desktop",
+      "pass": true,
+      "title": "菜单共建｜燕食乡",
+      "h1": "你多补一道菜，下一位同学就少猜一次。",
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 853,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "home-mobile",
+      "pass": true,
+      "title": "燕食乡｜今天去哪吃",
+      "h1": "今天去哪吃",
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 1326,
+      "cafeteriaCards": 10,
+      "dishCards": 0,
+      "homeRecommendations": 4,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "menu-mobile",
+      "pass": true,
+      "title": "艺园食堂｜燕食乡",
+      "h1": "艺园食堂",
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 667,
+      "cafeteriaCards": 0,
+      "dishCards": 13,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "dish-mobile",
+      "pass": true,
+      "title": "水煮牛柳盖饭｜燕食乡",
+      "h1": "水煮牛柳盖饭",
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 663,
+      "cafeteriaCards": 0,
+      "dishCards": 3,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "community-mobile",
+      "pass": true,
+      "title": "社区｜燕食乡",
+      "h1": "社区",
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 1968,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "auth-mobile",
+      "pass": true,
+      "title": "校园邮箱认证｜燕食乡",
+      "h1": "一封来自燕园的食味通行信",
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 421,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "profile-mobile",
+      "pass": true,
+      "title": "我的｜燕食乡",
+      "h1": "我的",
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 446,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    },
+    {
+      "name": "contribute-mobile",
+      "pass": true,
+      "title": "菜单共建｜燕食乡",
+      "h1": "你多补一道菜，下一位同学就少猜一次。",
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "duplicateIds": [],
+      "missingAlts": [],
+      "brokenImages": [],
+      "unnamedButtons": 0,
+      "bodyTextLength": 817,
+      "cafeteriaCards": 0,
+      "dishCards": 0,
+      "homeRecommendations": 0,
+      "mobileNavLinks": 4
+    }
+  ],
+  "flows": [
+    {
+      "name": "开场动画载入新版燕鸟碗 Logo",
+      "pass": true
+    },
+    {
+      "name": "跳过入口关闭开场并进入首页",
+      "pass": true
+    },
+    {
+      "name": "首页显示 10 个食堂入口",
+      "pass": true,
+      "count": 10
+    },
+    {
+      "name": "首页显示 4 道今日推荐",
+      "pass": true,
+      "count": 4
+    },
+    {
+      "name": "摇饭签从全部菜品中随机推荐一道菜",
+      "pass": true,
+      "result": "燕鸟替你选中了 回锅肉盖饭 艺园食堂 · 一层 · ¥18 香辣 · 综合评分 4.26 就吃这个"
+    },
+    {
+      "name": "搜索海南鸡饭返回匹配菜品",
+      "pass": true,
+      "count": 1
+    },
+    {
+      "name": "家园食堂显示 8 道菜",
+      "pass": true,
+      "count": 8
+    },
+    {
+      "name": "口味筛选改变结果数量",
+      "pass": true,
+      "before": 8,
+      "after": 3
+    },
+    {
+      "name": "高级价格筛选写入 URL",
+      "pass": true,
+      "url": "http://127.0.0.1:4173/#/menu/jiayuan?flavor=%E5%92%B8%E9%B2%9C&sort=price-asc&maxPrice=15"
+    },
+    {
+      "name": "推荐页首批显示 18 道菜",
+      "pass": true,
+      "count": 18
+    },
+    {
+      "name": "展开推荐页后覆盖全部 56 道菜",
+      "pass": true,
+      "count": 56
+    },
+    {
+      "name": "多规格基础价显示正确",
+      "pass": true,
+      "text": "¥15 / 基础版"
+    },
+    {
+      "name": "未认证用户仍可公开浏览社区动态",
+      "pass": true,
+      "guestPostCount": 8
+    },
+    {
+      "name": "未认证点击社交回应自动跳到认证页且数据不变",
+      "pass": true,
+      "reactionCountBeforeGate": "18",
+      "reactionCountAfterGate": {
+        "reacted": 0,
+        "status": "unverified"
+      }
+    },
+    {
+      "name": "认证页拒绝不足 10 位的校园邮箱前缀",
+      "pass": true,
+      "message": "邮箱前缀必须是完整的 10 位数字，例如 2400010001。"
+    },
+    {
+      "name": "验证码发送后启动重发倒计时",
+      "pass": true,
+      "devCodeLength": 6,
+      "resendDisabled": true
+    },
+    {
+      "name": "错误验证码内联提示并保留验证码步骤",
+      "pass": true
+    },
+    {
+      "name": "正确验证码完成认证并显示邮箱通行证",
+      "pass": true
+    },
+    {
+      "name": "认证成功后返回原社区页面并解锁社交功能",
+      "pass": true,
+      "verifiedEmail": "2400139512@stu.pku.edu.cn"
+    },
+    {
+      "name": "详情页显示完整菜名",
+      "pass": true,
+      "h1": "海南鸡饭"
+    },
+    {
+      "name": "提交评价后写入本机存储",
+      "pass": true,
+      "storedReviews": 1,
+      "toastText": "评价已发布，并同步到社区动态"
+    },
+    {
+      "name": "社区显示动态、约饭与互动入口",
+      "pass": true,
+      "postCount": 9,
+      "mealPostCount": 2
+    },
+    {
+      "name": "动态表情回应可切换并累计",
+      "pass": true,
+      "before": 18,
+      "after": 19
+    },
+    {
+      "name": "可关注社区食客并更新状态",
+      "pass": true,
+      "text": "已关注"
+    },
+    {
+      "name": "关注流聚合已关注食客的动态",
+      "pass": true,
+      "followingPosts": 5
+    },
+    {
+      "name": "约饭举手后人数与按钮同步更新",
+      "pass": true,
+      "seat": "2 / 2 人"
+    },
+    {
+      "name": "评论与回复发布后即时追加",
+      "pass": true,
+      "before": 2,
+      "after": 3
+    },
+    {
+      "name": "发起约饭后生成带人数和时间的召集卡",
+      "pass": true,
+      "before": 9,
+      "after": 10
+    },
+    {
+      "name": "发布食评后动态数量增加",
+      "pass": true,
+      "before": 10,
+      "after": 11
+    },
+    {
+      "name": "食味名片支持头像、底色、签名、标签与约饭状态",
+      "pass": true,
+      "updatedName": "湖畔饭搭子"
+    },
+    {
+      "name": "评价、动态与约饭行为解锁食味徽章",
+      "pass": true,
+      "earnedBadgeCount": 7
+    },
+    {
+      "name": "消息中心显示评论与回复通知",
+      "pass": true,
+      "count": 4,
+      "unreadBefore": "3"
+    },
+    {
+      "name": "打开通知后未读数减少",
+      "pass": true,
+      "unreadBefore": "3",
+      "unreadAfter": "2"
+    },
+    {
+      "name": "全部已读后清除角标",
+      "pass": true,
+      "remainingUnread": 0
+    },
+    {
+      "name": "本机数据包含评价、动态与反馈结构",
+      "pass": true,
+      "storage": {
+        "reviews": 1,
+        "posts": 3,
+        "feedback": 0
+      }
+    },
+    {
+      "name": "菜单共建活动入口升级为补全与纠错双功能页",
+      "pass": true
+    },
+    {
+      "name": "菜单补全支持图片上传、压缩与即时预览",
+      "pass": true
+    },
+    {
+      "name": "补全新菜保存到服务端并写入待核验记录",
+      "pass": true,
+      "id": "M179733416367370d1",
+      "imageStatus": 200
+    },
+    {
+      "name": "刷新页面后从服务端恢复已提交的菜单补全",
+      "pass": true
+    },
+    {
+      "name": "菜单纠错可与补全并存并保留独立记录",
+      "pass": true,
+      "count": 2
+    },
+    {
+      "name": "勺园待补录有明确空状态",
+      "pass": true,
+      "text": "勺园食堂的菜品正在补录 资料显示设施改造中，菜品待补录。 见过这里的窗口菜单吗？上传一张实拍并填写菜品信息，可以帮助下一位同学更快找到这一餐。 我来补一道 查看"
+    },
+    {
+      "name": "待补录食堂页面提供补全入口并显示我的待核验数量",
+      "pass": true
+    },
+    {
+      "name": "未知路由返回 404 状态",
+      "pass": true,
+      "text": "404"
+    },
+    {
+      "name": "退出认证后个人内容隐藏并恢复游客认证引导",
+      "pass": true
+    },
+    {
+      "name": "游客可从我的页面进入校园邮箱认证",
+      "pass": true
+    },
+    {
+      "name": "认证页拒绝不足 10 位的校园邮箱前缀",
+      "pass": true,
+      "message": "邮箱前缀必须是完整的 10 位数字，例如 2400010001。"
+    },
+    {
+      "name": "验证码发送后启动重发倒计时",
+      "pass": true,
+      "devCodeLength": 6,
+      "resendDisabled": true
+    },
+    {
+      "name": "错误验证码内联提示并保留验证码步骤",
+      "pass": true
+    },
+    {
+      "name": "正确验证码完成认证并显示邮箱通行证",
+      "pass": true
+    },
+    {
+      "name": "切换校园邮箱账号后隔离收藏、关注、通知与共建记录",
+      "pass": true,
+      "email": "2400169388@stu.pku.edu.cn",
+      "contributions": 0,
+      "following": 0,
+      "notifications": 0,
+      "activeAccountEmail": "2400169388@stu.pku.edu.cn",
+      "storedAccounts": 2
+    },
+    {
+      "name": "移动端底栏提供 4 个核心入口",
+      "pass": true,
+      "count": 4
+    },
+    {
+      "name": "移动端未认证时我的页面展示游客通行证",
+      "pass": true
+    }
+  ],
+  "consoleErrors": [],
+  "expectedValidationResponses": [
+    {
+      "url": "http://127.0.0.1:4173/#/auth?next=%2Fcommunity&reason=%E5%9B%9E%E5%BA%94%E7%A4%BE%E5%8C%BA%E5%8A%A8%E6%80%81",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "source": "http://127.0.0.1:4173/api/auth/verify-code"
+    },
+    {
+      "url": "http://127.0.0.1:4173/#/auth?next=%2Fme&reason=%E8%A7%A3%E9%94%81%E4%B8%AA%E4%BA%BA%E9%A3%9F%E5%91%B3%E5%90%8D%E7%89%87",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "source": "http://127.0.0.1:4173/api/auth/verify-code"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\00-intro-early.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\00a-intro-laugh.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\01-home-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\01a-roulette-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\02-search-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\03-menu-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\04-recommendations-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\04a-auth-gate-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\05a-review-modal-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\05-dish-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\06-activity-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\07a-comments-modal-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\07b-meal-publish-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\07-community-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\08b-profile-editor-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\08-profile-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\08a-notifications-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\09a-contribute-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\09b-contribute-add-modal-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\09c-contribute-records-desktop.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\09-home-mobile.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\10-menu-mobile.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\11-dish-mobile.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\12-community-mobile.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\12a-auth-mobile.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\13-profile-mobile.png",
+    "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\13a-contribute-mobile.png"
+  ],
+  "finishedAt": "2026-12-15T11:29:43.845Z",
+  "summary": {
+    "pages": 16,
+    "flows": 52,
+    "failedFlows": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "screenshots": 27
+  }
+}

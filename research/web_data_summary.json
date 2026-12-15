@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "name": "燕食乡",
+    "description": "北京大学食堂菜品决策网站",
+    "dishCount": 56,
+    "cafeteriaCount": 8,
+    "entryCount": 10,
+    "dataDate": "2026-11-20",
+    "siteVersion": "燕食乡 2026.12",
+    "notice": "评分与社区动态来自用户共创；菜单信息以现场公示为准。"
+  },
+  "cafeterias": [
+    {
+      "name": "家园食堂",
+      "slug": "jiayuan",
+      "count": 8,
+      "pending": false
+    },
+    {
+      "name": "学一食堂",
+      "slug": "xueyi",
+      "count": 2,
+      "pending": false
+    },
+    {
+      "name": "学五食堂",
+      "slug": "xuewu",
+      "count": 12,
+      "pending": false
+    },
+    {
+      "name": "农园食堂",
+      "slug": "nongyuan",
+      "count": 10,
+      "pending": false
+    },
+    {
+      "name": "艺园食堂",
+      "slug": "yiyuan",
+      "count": 13,
+      "pending": false
+    },
+    {
+      "name": "佟园食堂",
+      "slug": "tongyuan",
+      "count": 1,
+      "pending": false
+    },
+    {
+      "name": "燕南食堂",
+      "slug": "yannan",
+      "count": 6,
+      "pending": false
+    },
+    {
+      "name": "畅春园食堂",
+      "slug": "changchunyuan",
+      "count": 4,
+      "pending": false
+    },
+    {
+      "name": "勺园食堂",
+      "slug": "shaoyuan",
+      "count": 0,
+      "pending": true
+    },
+    {
+      "name": "松林餐厅",
+      "slug": "songlin",
+      "count": 0,
+      "pending": true
+    }
+  ],
+  "duplicate_images": {
+    "D045": "45-黑椒牛肉盖饭.jpg",
+    "D048": "48-回锅肉盖饭.jpg",
+    "D050": "50-辣椒炒肉盖饭.jpg",
+    "D054": "54-小炒牛肉盖饭.jpg"
+  }
+}
