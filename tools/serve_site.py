@@ -273,19 +273,48 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         return (
             self.headers.get("X-Forwarded-Proto", "").split(",")[0].strip().lower()
             == "https"
+            or os.environ.get("CODESPACES", "").lower() == "true"
         )
+
+    def _expected_codespace_host(self) -> str:
+        codespace_name = os.environ.get("CODESPACE_NAME", "").strip().lower()
+        forwarding_domain = os.environ.get(
+            "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", ""
+        ).strip().lower()
+        if not codespace_name or not forwarding_domain:
+            return ""
+        try:
+            port = int(self.server.server_address[1])
+        except (IndexError, TypeError, ValueError):
+            return ""
+        return f"{codespace_name}-{port}.{forwarding_domain}"
 
     def _same_origin(self) -> bool:
         origin = self.headers.get("Origin", "").strip()
         if not origin:
             return True
         parsed = urlparse(origin)
+        origin_host = parsed.netloc.lower()
         request_host = (
             self.headers.get("X-Forwarded-Host")
             or self.headers.get("Host")
             or ""
         ).split(",")[0].strip()
-        return parsed.netloc.lower() == request_host.lower()
+        if origin_host == request_host.lower():
+            return True
+        expected_codespace_host = self._expected_codespace_host()
+        if (
+            expected_codespace_host
+            and parsed.scheme == "https"
+            and origin_host == expected_codespace_host
+        ):
+            return True
+        allowed_origins = {
+            item.strip().rstrip("/").lower()
+            for item in os.environ.get("ALLOWED_ORIGINS", "").split(",")
+            if item.strip()
+        }
+        return origin.rstrip("/").lower() in allowed_origins
 
     def _send_json(self, status: int, payload: dict[str, object], cookie: str = "") -> None:
         encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
