@@ -16,61 +16,28 @@
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
     <section class="brand-intro" id="brand-intro" aria-label="燕食乡开场动画">
-      <div class="intro-atmosphere" aria-hidden="true">
-        <span class="intro-caption">燕园 · 1898</span>
-        <span class="intro-sun"></span>
-        <span class="intro-cloud intro-cloud--one"></span>
-        <span class="intro-cloud intro-cloud--two"></span>
-        <svg class="intro-gate-line" viewBox="0 0 760 250" role="presentation">
-          <path d="M48 225h664M92 225c9-53 53-87 112-93h352c60 6 104 40 113 93" />
-          <path d="M142 225V92h476v133M203 225V78h354v147" />
-          <path d="M95 92h570M150 78h460M268 78V42h244v36" />
-          <path d="M298 225V137c0-35 25-60 62-60h40c37 0 62 25 62 60v88" />
-          <path d="M348 117h64M348 148h64M348 179h64" />
-          <circle cx="380" cy="24" r="9" />
-        </svg>
-        <span class="intro-lake intro-lake--one"></span>
-        <span class="intro-lake intro-lake--two"></span>
-        <span class="intro-lake intro-lake--three"></span>
+      <video
+        class="intro-video"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        aria-hidden="true"
+      >
+        <source src="assets/brand/intro-story.mp4" type="video/mp4" />
+      </video>
+      <div class="intro-actions" aria-label="开场动画控制">
+        <button
+          class="intro-sound"
+          type="button"
+          data-intro-sound
+          aria-pressed="false"
+        >
+          开启声音
+        </button>
+        <button class="intro-skip" type="button" data-intro-skip>跳过动画</button>
       </div>
-
-      <div class="intro-copy" aria-hidden="true">
-        <span class="intro-overline">Peking University · Food Guide</span>
-        <div class="intro-wordmark">
-          <span>燕</span><span>食</span><span>乡</span>
-        </div>
-        <p>一餐一味，皆是燕园日常</p>
-      </div>
-
-      <div class="intro-stage" aria-hidden="true">
-        <span class="intro-orbit intro-orbit--one"></span>
-        <span class="intro-orbit intro-orbit--two"></span>
-        <span class="intro-spark intro-spark--one">✦</span>
-        <span class="intro-spark intro-spark--two">✧</span>
-        <span class="intro-spark intro-spark--three">✦</span>
-        <div class="intro-empty-bowl">
-          <span class="intro-bowl-rim"></span>
-          <span class="intro-bowl-flower intro-bowl-flower--one"></span>
-          <span class="intro-bowl-flower intro-bowl-flower--two"></span>
-          <span class="intro-bowl-flower intro-bowl-flower--three"></span>
-        </div>
-        <div class="intro-mascot" id="intro-mascot">
-          <img src="assets/brand/logo-mascot.png" alt="" />
-          <span class="intro-tear intro-tear--left"></span>
-          <span class="intro-tear intro-tear--right"></span>
-        </div>
-        <span class="intro-laugh intro-laugh--one">哈!</span>
-        <span class="intro-laugh intro-laugh--two">哈哈</span>
-        <span class="intro-laugh intro-laugh--three">哈哈!</span>
-        <span class="intro-heart intro-heart--one">♥</span>
-        <span class="intro-heart intro-heart--two">♥</span>
-      </div>
-
-      <div class="intro-end-card" aria-hidden="true">
-        <span class="intro-seal">燕园食记</span>
-        <span>今天，也要好好吃饭</span>
-      </div>
-      <button class="intro-skip" type="button" data-intro-skip>跳过动画</button>
     </section>
     <div class="ambient-shape ambient-shape--one" aria-hidden="true"></div>
     <div class="ambient-shape ambient-shape--two" aria-hidden="true"></div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "yanshixiang-shell-v9-20261215";
+const CACHE_NAME = "yanshixiang-shell-v10-20261216";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   "./js/data.js",
   "./js/plugins/yan-fx.js",
   "./assets/brand/logo-mascot.png",
+  "./assets/brand/intro-story.mp4",
   "./assets/illustrations/campus-food-map.svg",
   "./assets/textures/paper-grain.png",
   "./assets/dishes/D001-card.webp",
@@ -123,6 +124,7 @@ const CORE_ASSETS = [
   "./assets/dishes/D056.webp"
 ];
 const IMAGE_PATTERN = /\.webp$|\.png$|\.jpg$/i;
+const MEDIA_PATTERN = /\.mp4$/i;
 const CORE_PATTERN = /\.(?:html|css|js)$|\/$/i;
 
 self.addEventListener("install", (event) => {
@@ -161,12 +163,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (IMAGE_PATTERN.test(url.pathname)) {
+  if (IMAGE_PATTERN.test(url.pathname) || MEDIA_PATTERN.test(url.pathname)) {
     event.respondWith(
       caches.match(request, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
         return fetch(request).then((response) => {
-          if (response.ok) {
+          if (response.ok && response.status === 200) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }

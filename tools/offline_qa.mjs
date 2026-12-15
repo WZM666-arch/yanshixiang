@@ -62,11 +62,25 @@ try {
   });
   const cacheInfo = await page.evaluate(async () => {
     const names = await caches.keys();
-    const latest = names.find((name) => name.includes("v9")) || names[0];
+    const latest = names.find((name) => name.includes("v10")) || names[0];
     const cache = latest ? await caches.open(latest) : null;
-    return { names, latest, entries: cache ? (await cache.keys()).length : 0 };
+    const keys = cache ? await cache.keys() : [];
+    return {
+      names,
+      latest,
+      entries: keys.length,
+      introVideoCached: keys.some((request) =>
+        request.url.endsWith("/assets/brand/intro-story.mp4"),
+      ),
+    };
   });
-  check("Service Worker 已升级为 v9 并缓存新版外壳", cacheInfo.latest?.includes("v9") && cacheInfo.entries >= 121, cacheInfo);
+  check(
+    "Service Worker 已升级为 v10 并缓存新版外壳与开场视频",
+    cacheInfo.latest?.includes("v10") &&
+      cacheInfo.entries >= 122 &&
+      cacheInfo.introVideoCached,
+    cacheInfo,
+  );
 
   await context.setOffline(true);
   await page.reload({ waitUntil: "domcontentloaded" });
@@ -94,6 +108,40 @@ try {
       images: homeAudit.images.length,
     },
   );
+  const offlineIntroPage = await context.newPage();
+  offlineIntroPage.on("pageerror", (error) =>
+    report.unexpectedErrors.push({ type: "pageerror", text: error.message }),
+  );
+  await offlineIntroPage.goto(`${BASE}?offline-intro=1#/`, {
+    waitUntil: "domcontentloaded",
+  });
+  await offlineIntroPage.waitForFunction(
+    () => {
+      const video = document.querySelector(".intro-video");
+      return video && video.readyState >= 2 && video.videoWidth > 0;
+    },
+    null,
+    { timeout: 6000 },
+  );
+  const offlineIntro = await offlineIntroPage.evaluate(() => {
+    const video = document.querySelector(".intro-video");
+    return {
+      src: video?.currentSrc || "",
+      width: video?.videoWidth || 0,
+      height: video?.videoHeight || 0,
+      duration: video?.duration || 0,
+    };
+  });
+  check(
+    "断网后开场视频仍可从 Service Worker 缓存完整加载",
+    offlineIntro.src.includes("intro-story.mp4") &&
+      offlineIntro.width === 1280 &&
+      offlineIntro.height === 720 &&
+      offlineIntro.duration > 5,
+    offlineIntro,
+  );
+  await offlineIntroPage.locator("[data-intro-skip]").click();
+  await offlineIntroPage.close();
   await page.screenshot({ path: path.join(QA_DIR, "14-offline-home.png"), fullPage: false });
 
   await page.goto(`${BASE}#/menu/jiayuan`, { waitUntil: "domcontentloaded" });

@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-15T11:28:37.938Z",
+  "startedAt": "2026-12-15T16:40:29.598Z",
   "pages": [
     {
       "name": "home-desktop",
@@ -12,7 +12,7 @@
       "missingAlts": [],
       "brokenImages": [],
       "unnamedButtons": 0,
-      "bodyTextLength": 1346,
+      "bodyTextLength": 1347,
       "cafeteriaCards": 10,
       "dishCards": 0,
       "homeRecommendations": 4,
@@ -165,7 +165,7 @@
       "missingAlts": [],
       "brokenImages": [],
       "unnamedButtons": 0,
-      "bodyTextLength": 1326,
+      "bodyTextLength": 1327,
       "cafeteriaCards": 10,
       "dishCards": 0,
       "homeRecommendations": 4,
@@ -233,7 +233,7 @@
       "missingAlts": [],
       "brokenImages": [],
       "unnamedButtons": 0,
-      "bodyTextLength": 421,
+      "bodyTextLength": 423,
       "cafeteriaCards": 0,
       "dishCards": 0,
       "homeRecommendations": 0,
@@ -276,7 +276,18 @@
   ],
   "flows": [
     {
-      "name": "开场动画载入新版燕鸟碗 Logo",
+      "name": "开场动画载入用户提供的燕鸟视频并默认静音自动播放",
+      "pass": true,
+      "src": "http://127.0.0.1:4173/assets/brand/intro-story.mp4",
+      "width": 1280,
+      "height": 720,
+      "duration": 5.041667,
+      "muted": true,
+      "controls": false,
+      "playsInline": true
+    },
+    {
+      "name": "开场声音按钮可解除静音",
       "pass": true
     },
     {
@@ -296,7 +307,7 @@
     {
       "name": "摇饭签从全部菜品中随机推荐一道菜",
       "pass": true,
-      "result": "燕鸟替你选中了 回锅肉盖饭 艺园食堂 · 一层 · ¥18 香辣 · 综合评分 4.26 就吃这个"
+      "result": "燕鸟替你选中了 梅干菜烧大刀肉面 学五食堂 · 一层 · ¥16 酱香 · 综合评分 4.61 就吃这个"
     },
     {
       "name": "搜索海南鸡饭返回匹配菜品",
@@ -370,7 +381,7 @@
     {
       "name": "认证成功后返回原社区页面并解锁社交功能",
       "pass": true,
-      "verifiedEmail": "2400139512@stu.pku.edu.cn"
+      "verifiedEmail": "2400845945@stu.pku.edu.cn"
     },
     {
       "name": "详情页显示完整菜名",
@@ -475,7 +486,7 @@
     {
       "name": "补全新菜保存到服务端并写入待核验记录",
       "pass": true,
-      "id": "M179733416367370d1",
+      "id": "M1797352871978db65",
       "imageStatus": 200
     },
     {
@@ -531,11 +542,11 @@
     {
       "name": "切换校园邮箱账号后隔离收藏、关注、通知与共建记录",
       "pass": true,
-      "email": "2400169388@stu.pku.edu.cn",
+      "email": "2400877244@stu.pku.edu.cn",
       "contributions": 0,
       "following": 0,
       "notifications": 0,
-      "activeAccountEmail": "2400169388@stu.pku.edu.cn",
+      "activeAccountEmail": "2400877244@stu.pku.edu.cn",
       "storedAccounts": 2
     },
     {
@@ -592,10 +603,10 @@
     "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\13-profile-mobile.png",
     "D:\\大二\\上\\信息架构设计与实践\\总作业\\燕食乡网站\\qa\\13a-contribute-mobile.png"
   ],
-  "finishedAt": "2026-12-15T11:29:43.845Z",
+  "finishedAt": "2026-12-15T16:41:29.717Z",
   "summary": {
     "pages": 16,
-    "flows": 52,
+    "flows": 53,
     "failedFlows": 0,
     "consoleErrors": 0,
     "pageErrors": 0,

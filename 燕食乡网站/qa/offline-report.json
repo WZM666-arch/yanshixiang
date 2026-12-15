@@ -1,14 +1,15 @@
 {
-  "startedAt": "2026-12-15T11:30:16.192Z",
+  "startedAt": "2026-12-15T16:39:32.155Z",
   "checks": [
     {
-      "name": "Service Worker 已升级为 v9 并缓存新版外壳",
+      "name": "Service Worker 已升级为 v10 并缓存新版外壳与开场视频",
       "pass": true,
       "names": [
-        "yanshixiang-shell-v9-20261215"
+        "yanshixiang-shell-v10-20261216"
       ],
-      "latest": "yanshixiang-shell-v9-20261215",
-      "entries": 121
+      "latest": "yanshixiang-shell-v10-20261216",
+      "entries": 122,
+      "introVideoCached": true
     },
     {
       "name": "断网刷新仍能打开首页与 10 个食堂入口",
@@ -17,6 +18,14 @@
       "cafeteriaCards": 10,
       "recommendations": 4,
       "images": 12
+    },
+    {
+      "name": "断网后开场视频仍可从 Service Worker 缓存完整加载",
+      "pass": true,
+      "src": "http://127.0.0.1:4173/assets/brand/intro-story.mp4",
+      "width": 1280,
+      "height": 720,
+      "duration": 5.041667
     },
     {
       "name": "断网时食堂菜单和图片仍可浏览",
@@ -53,9 +62,9 @@
       "error": "net::ERR_INTERNET_DISCONNECTED"
     }
   ],
-  "finishedAt": "2026-12-15T11:30:23.440Z",
+  "finishedAt": "2026-12-15T16:39:39.595Z",
   "summary": {
-    "checks": 6,
+    "checks": 7,
     "failedChecks": 0,
     "unexpectedErrors": 0,
     "expectedOfflineRequests": 2

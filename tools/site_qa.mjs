@@ -198,16 +198,44 @@ try {
   attachDiagnostics(page);
 
   await page.goto(`${BASE}#/`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(250);
+  await page.waitForFunction(
+    () => {
+      const video = document.querySelector(".intro-video");
+      return video && video.readyState >= 2 && video.videoWidth > 0;
+    },
+    null,
+    { timeout: 5000 },
+  );
+  const introVideo = page.locator(".intro-video");
+  const introMedia = await introVideo.evaluate((video) => ({
+    src: video.currentSrc,
+    width: video.videoWidth,
+    height: video.videoHeight,
+    duration: video.duration,
+    muted: video.muted,
+    controls: video.controls,
+    playsInline: video.playsInline,
+  }));
   recordFlow(
-    "开场动画载入新版燕鸟碗 Logo",
-    (await page.locator(".intro-mascot img").getAttribute("src")).includes(
-      "logo-mascot.png",
-    ),
+    "开场动画载入用户提供的燕鸟视频并默认静音自动播放",
+    introMedia.src.includes("assets/brand/intro-story.mp4") &&
+      introMedia.width === 1280 &&
+      introMedia.height === 720 &&
+      introMedia.duration > 5 &&
+      introMedia.muted &&
+      !introMedia.controls &&
+      introMedia.playsInline,
+    introMedia,
   );
   await screenshot(page, "00-intro-early", false);
   await page.waitForTimeout(720);
   await screenshot(page, "00a-intro-laugh", false);
+  await page.locator("[data-intro-sound]").click();
+  recordFlow(
+    "开场声音按钮可解除静音",
+    (await page.locator("[data-intro-sound]").getAttribute("aria-pressed")) === "true" &&
+      !(await introVideo.evaluate((video) => video.muted)),
+  );
   await dismissIntro(page);
   recordFlow(
     "跳过入口关闭开场并进入首页",

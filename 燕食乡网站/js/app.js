@@ -5056,9 +5056,22 @@
     const companion = document.getElementById("yan-companion");
     const skipLink = document.querySelector(".skip-link");
     const lockTargets = [header, app, footer, mobileNav, companion, modalRoot, skipLink];
+    const video = intro.querySelector(".intro-video");
+    const soundButton = intro.querySelector("[data-intro-sound]");
+    const skipButton = intro.querySelector("[data-intro-skip]");
     let finished = false;
-    let revealTimer = null;
-    let finishTimer = null;
+    let revealStarted = false;
+    let safetyTimer = null;
+    let fallbackTimer = null;
+
+    const pauseVideo = () => {
+      if (!video) return;
+      try {
+        video.pause();
+      } catch {
+        // Removing the intro still stops an already-ended or unavailable video.
+      }
+    };
 
     const setInteraction = (enabled) => {
       lockTargets.forEach((element) => {
@@ -5067,30 +5080,42 @@
       });
     };
 
+    const beginReveal = () => {
+      if (revealStarted) return;
+      revealStarted = true;
+      document.documentElement.classList.remove("intro-pending");
+      document.body.classList.add("intro-reveal");
+    };
+
     const finish = ({ skipped = false, immediate = false } = {}) => {
       if (finished) return;
       finished = true;
-      if (revealTimer) window.clearTimeout(revealTimer);
-      if (finishTimer) window.clearTimeout(finishTimer);
-      document.documentElement.classList.remove("intro-pending");
-      document.body.classList.add("intro-reveal");
+      if (safetyTimer) window.clearTimeout(safetyTimer);
+      if (fallbackTimer) window.clearTimeout(fallbackTimer);
+      beginReveal();
       setInteraction(true);
       try {
         sessionStorage.setItem("yanshixiang-intro-seen", "1");
       } catch {
         // The intro still completes when storage is unavailable.
       }
-      const removeDelay = immediate ? 0 : skipped ? 260 : 360;
-      if (skipped) intro.classList.add("is-skipping");
-      window.setTimeout(() => {
+      const removeDelay = immediate ? 0 : skipped ? 260 : 640;
+      if (!immediate) {
+        if (skipped) pauseVideo();
+        intro.classList.add(skipped ? "is-skipping" : "is-exiting");
+      }
+      const removeIntro = () => {
         intro.remove();
         document.body.classList.remove("intro-reveal");
         window.scrollTo({ top: 0, behavior: "auto" });
         app.focus({ preventScroll: true });
-      }, removeDelay);
+      };
+      if (removeDelay === 0) removeIntro();
+      else window.setTimeout(removeIntro, removeDelay);
     };
 
     if (seen || reducedMotion) {
+      pauseVideo();
       intro.remove();
       document.documentElement.classList.remove("intro-pending");
       setInteraction(true);
@@ -5098,37 +5123,61 @@
     }
 
     setInteraction(false);
-    const mascot = intro.querySelector(".intro-mascot");
-    const stage = intro.querySelector(".intro-stage");
-    const target = header.querySelector(".brand-mark");
-    if (mascot && stage && target) {
-      const stageRect = stage.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const targetCenterX = targetRect.left + targetRect.width / 2;
-      const targetCenterY = targetRect.top + targetRect.height / 2;
-      intro.style.setProperty("--intro-tx", `${targetCenterX - stageRect.left}px`);
-      intro.style.setProperty("--intro-ty", `${targetCenterY - stageRect.top}px`);
-      intro.style.setProperty(
-        "--intro-scale",
-        String(Math.max(0.16, targetRect.width / mascot.offsetWidth)),
-      );
-    }
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => intro.classList.add("is-running"));
-    });
-
-    const skipButton = intro.querySelector("[data-intro-skip]");
     skipButton?.focus({ preventScroll: true });
     skipButton?.addEventListener("click", () => {
       finish({ skipped: true });
     });
 
-    revealTimer = window.setTimeout(() => {
-      document.documentElement.classList.remove("intro-pending");
-      document.body.classList.add("intro-reveal");
-    }, 2450);
-    finishTimer = window.setTimeout(() => finish(), 3420);
+    if (soundButton && video) {
+      soundButton.addEventListener("click", () => {
+        const soundOn = video.muted;
+        video.muted = !soundOn;
+        soundButton.setAttribute("aria-pressed", String(soundOn));
+        soundButton.textContent = soundOn ? "关闭声音" : "开启声音";
+        if (soundOn && video.paused && !video.ended) {
+          video.play().catch(() => {
+            video.muted = true;
+            soundButton.setAttribute("aria-pressed", "false");
+            soundButton.textContent = "开启声音";
+          });
+        }
+      });
+    }
+
+    if (video) {
+      video.addEventListener(
+        "timeupdate",
+        () => {
+          if (!Number.isFinite(video.duration)) return;
+          if (video.duration - video.currentTime <= 0.72) beginReveal();
+        },
+        { passive: true },
+      );
+      video.addEventListener("ended", () => {
+        beginReveal();
+        finish();
+      });
+      video.addEventListener(
+        "error",
+        () => {
+          finish({ skipped: true });
+        },
+        true,
+      );
+    }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        intro.classList.add("is-running");
+        if (!video || !video.paused) return;
+        video.muted = true;
+        video.play().catch(() => {
+          fallbackTimer = window.setTimeout(() => finish(), 1400);
+        });
+      });
+    });
+
+    safetyTimer = window.setTimeout(() => finish(), 8000);
   }
 
   document.addEventListener("click", (event) => {
