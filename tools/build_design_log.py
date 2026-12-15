@@ -31,6 +31,7 @@ SOURCE_FILES = [
     ("Dockerfile", ROOT / "Dockerfile", "dockerfile"),
     ("deploy/README.md", ROOT / "deploy" / "README.md", "markdown"),
     ("deploy/课程平台发布指南.md", ROOT / "deploy" / "课程平台发布指南.md", "markdown"),
+    ("deploy/Codespaces发布记录.md", ROOT / "deploy" / "Codespaces发布记录.md", "markdown"),
     (".gitignore", ROOT / ".gitignore", "text"),
     ("tools/build_design_log.py", ROOT / "tools" / "build_design_log.py", "python"),
 ]

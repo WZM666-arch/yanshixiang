@@ -4,6 +4,10 @@
 
 课程平台自带“开发舱”时，可直接按照 [`课程平台发布指南.md`](./课程平台发布指南.md) 操作，无需 Docker。
 
+GitHub Codespaces 的实际发布结果与运行限制见 [`Codespaces发布记录.md`](./Codespaces发布记录.md)。
+
+GitHub Codespaces 的实际发布结果与运行限制见 [`Codespaces发布记录.md`](./Codespaces发布记录.md)。
+
 ## 服务启动参数
 
 ```powershell
