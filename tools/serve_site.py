@@ -247,7 +247,16 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store, max-age=0")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
-        self.send_header("X-Frame-Options", "DENY")
+        frame_ancestors = os.environ.get("FRAME_ANCESTORS", "").strip()
+        if frame_ancestors:
+            # Opt-in only: keep clickjacking protection by default, while letting
+            # deployments explicitly allow a trusted gallery to embed the app.
+            self.send_header(
+                "Content-Security-Policy",
+                f"frame-ancestors 'self' {frame_ancestors}",
+            )
+        else:
+            self.send_header("X-Frame-Options", "DENY")
         super().end_headers()
 
     def log_message(self, format: str, *args: object) -> None:

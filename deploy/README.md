@@ -38,6 +38,7 @@ python tools/serve_site.py 8100 --env-file .runtime/smtp.env
 | `SMTP_FROM` | 是 | 已验证的发件人，例如 `燕食乡 <no-reply@example.com>` |
 | `SMTP_SSL` | 否 | `465` 端口通常设为 `1` |
 | `SMTP_TLS` | 否 | `587` 端口通常设为 `1`；SSL 模式设为 `0` |
+| `FRAME_ANCESTORS` | 否 | 允许嵌入预览的可信来源，空格分隔；不设置时保持 `X-Frame-Options: DENY` |
 
 当前实现不包含学校统一身份认证接口。邮箱验证码只证明访问者可以收取指定校园邮箱，不等同于学校官方学籍核验；正式面向全校开放前，仍需确认学校对身份核验、隐私和邮件发送的要求。
 
