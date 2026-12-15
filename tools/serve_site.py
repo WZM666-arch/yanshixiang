@@ -294,13 +294,22 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if not origin:
             return True
         parsed = urlparse(origin)
-        origin_host = parsed.netloc.lower()
+        def normalize_netloc(value: str, scheme: str) -> str:
+            normalized = value.strip().lower()
+            if scheme == "https" and normalized.endswith(":443"):
+                return normalized[:-4]
+            if scheme == "http" and normalized.endswith(":80"):
+                return normalized[:-3]
+            return normalized
+
+        origin_host = normalize_netloc(parsed.netloc, parsed.scheme)
         request_host = (
             self.headers.get("X-Forwarded-Host")
             or self.headers.get("Host")
             or ""
-        ).split(",")[0].strip()
-        if origin_host == request_host.lower():
+        ).split(",")[0]
+        request_host = normalize_netloc(request_host, parsed.scheme)
+        if origin_host == request_host:
             return True
         expected_codespace_host = self._expected_codespace_host()
         if (
@@ -310,11 +319,19 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         ):
             return True
         allowed_origins = {
-            item.strip().rstrip("/").lower()
+            normalize_netloc(urlparse(item.strip()).netloc, urlparse(item.strip()).scheme)
             for item in os.environ.get("ALLOWED_ORIGINS", "").split(",")
             if item.strip()
         }
-        return origin.rstrip("/").lower() in allowed_origins
+        if origin_host in allowed_origins:
+            return True
+        print(
+            f"[origin-reject] origin={origin!r} request_host={request_host!r} "
+            f"expected_codespace_host={expected_codespace_host!r} "
+            f"allowed={sorted(allowed_origins)!r}",
+            flush=True,
+        )
+        return False
 
     def _send_json(self, status: int, payload: dict[str, object], cookie: str = "") -> None:
         encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
