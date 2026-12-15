@@ -318,6 +318,16 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             and origin_host == expected_codespace_host
         ):
             return True
+        if expected_codespace_host and request_host == expected_codespace_host:
+            try:
+                local_port = int(self.server.server_address[1])
+            except (IndexError, TypeError, ValueError):
+                local_port = 0
+            if local_port and origin_host in {
+                f"localhost:{local_port}",
+                f"127.0.0.1:{local_port}",
+            }:
+                return True
         allowed_origins = {
             normalize_netloc(urlparse(item.strip()).netloc, urlparse(item.strip()).scheme)
             for item in os.environ.get("ALLOWED_ORIGINS", "").split(",")
